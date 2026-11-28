@@ -1,0 +1,54 @@
+# 30 tình huống thật tái lập trên mặt bàn 80 x 60 cm (đánh dấu tọa độ bằng băng dính)
+# Hệ tọa độ mặt bàn: gốc (0, 0) tại tâm bàn; X in [-0.40, +0.40] m, Y in [-0.30, +0.30] m.
+version: 1
+table_m: {length_x: 0.80, width_y: 0.60}
+tape_markers:
+  robot_starts:
+    S1: {x: -0.22, y: 0.00, yaw_deg: 0}
+    S2: {x: -0.22, y: 0.12, yaw_deg: -20}
+    S3: {x: -0.22, y: -0.12, yaw_deg: 20}
+    S4: {x: -0.10, y: 0.15, yaw_deg: -45}
+    S5: {x: -0.10, y: -0.15, yaw_deg: 45}
+  object_spots:
+    O1: {x: 0.05, y: 0.00}
+    O2: {x: 0.10, y: 0.10}
+    O3: {x: 0.10, y: -0.10}
+    O4: {x: 0.18, y: 0.05}
+    O5: {x: 0.18, y: -0.08}
+    O6: {x: 0.02, y: -0.14}
+  goal_zones:
+    G1: {x: 0.24, y: 0.00, radius_m: 0.04}
+    G2: {x: 0.22, y: 0.12, radius_m: 0.04}
+    G3: {x: 0.22, y: -0.12, radius_m: 0.04}
+
+scenarios:
+  - {id: real_01, task: approach, start: S1, object_spot: O1, object: foam_cube_red, lighting: desk_lamp_normal}
+  - {id: real_02, task: approach, start: S1, object_spot: O2, object: foam_cube_red, lighting: desk_lamp_normal}
+  - {id: real_03, task: approach, start: S1, object_spot: O3, object: mug_paper, lighting: desk_lamp_normal}
+  - {id: real_04, task: approach, start: S2, object_spot: O1, object: mug_paper, lighting: desk_lamp_normal}
+  - {id: real_05, task: approach, start: S2, object_spot: O4, object: sticky_note_yellow, lighting: desk_lamp_normal}
+  - {id: real_06, task: approach, start: S3, object_spot: O2, object: sticky_note_yellow, lighting: desk_lamp_normal}
+  - {id: real_07, task: approach, start: S3, object_spot: O5, object: pen_marker_blue, lighting: desk_lamp_normal}
+  - {id: real_08, task: approach, start: S4, object_spot: O3, object: pen_marker_blue, lighting: desk_lamp_normal}
+  - {id: real_09, task: approach, start: S4, object_spot: O6, object: foam_cube_red, lighting: dim_warm}
+  - {id: real_10, task: approach, start: S5, object_spot: O1, object: foam_cube_red, lighting: dim_warm}
+  - {id: real_11, task: approach, start: S5, object_spot: O4, object: mug_paper, lighting: dim_warm}
+  - {id: real_12, task: approach, start: S1, object_spot: O5, object: mug_paper, lighting: bright_daylight}
+  - {id: real_13, task: approach, start: S2, object_spot: O6, object: sticky_note_yellow, lighting: bright_daylight}
+  - {id: real_14, task: approach, start: S3, object_spot: O4, object: pen_marker_blue, lighting: bright_daylight}
+  - {id: real_15, task: approach, start: S4, object_spot: O2, object: foam_cube_green_unseen, lighting: bright_daylight}
+  - {id: real_16, task: push_to, start: S1, object_spot: O1, goal: G1, object: foam_cube_red, lighting: desk_lamp_normal}
+  - {id: real_17, task: push_to, start: S1, object_spot: O2, goal: G2, object: foam_cube_red, lighting: desk_lamp_normal}
+  - {id: real_18, task: push_to, start: S1, object_spot: O3, goal: G3, object: foam_cube_red, lighting: desk_lamp_normal}
+  - {id: real_19, task: push_to, start: S2, object_spot: O1, goal: G1, object: sticky_note_yellow, lighting: desk_lamp_normal}
+  - {id: real_20, task: push_to, start: S2, object_spot: O2, goal: G2, object: sticky_note_yellow, lighting: desk_lamp_normal}
+  - {id: real_21, task: push_to, start: S3, object_spot: O3, goal: G3, object: sticky_note_yellow, lighting: desk_lamp_normal}
+  - {id: real_22, task: push_to, start: S3, object_spot: O1, goal: G2, object: mug_paper, lighting: desk_lamp_normal}
+  - {id: real_23, task: push_to, start: S4, object_spot: O1, goal: G3, object: mug_paper, lighting: desk_lamp_normal}
+  - {id: real_24, task: push_to, start: S5, object_spot: O1, goal: G1, object: mug_paper, lighting: dim_warm}
+  - {id: real_25, task: push_to, start: S1, object_spot: O2, goal: G1, object: foam_cube_red, lighting: dim_warm}
+  - {id: real_26, task: push_to, start: S2, object_spot: O3, goal: G3, object: sticky_note_yellow, lighting: dim_warm}
+  - {id: real_27, task: push_to, start: S3, object_spot: O2, goal: G2, object: foam_cube_red, lighting: bright_daylight}
+  - {id: real_28, task: push_to, start: S4, object_spot: O6, goal: G3, object: sticky_note_yellow, lighting: bright_daylight}
+  - {id: real_29, task: push_to, start: S5, object_spot: O2, goal: G2, object: mug_paper, lighting: bright_daylight}
+  - {id: real_30, task: push_to, start: S1, object_spot: O1, goal: G2, object: foam_cube_green_unseen, lighting: bright_daylight}

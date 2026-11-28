@@ -1,0 +1,3907 @@
+{
+  "split": "test_unseen",
+  "master_seed": 20260002,
+  "count": 200,
+  "scenarios": [
+    {
+      "id": "test_unseen_001",
+      "seed": 20000,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2173,
+        "y": -0.0529,
+        "yaw_deg": 68.31
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1841,
+        "y": -0.037
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_002",
+      "seed": 20001,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2918,
+        "y": 0.0291,
+        "yaw_deg": 54.06
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0422,
+        "y": -0.1345
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_003",
+      "seed": 20002,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1219,
+        "y": -0.0316,
+        "yaw_deg": -82.52
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1967,
+        "y": 0.0672
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_004",
+      "seed": 20003,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1383,
+        "y": -0.1779,
+        "yaw_deg": -79.06
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0192,
+        "y": -0.09
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_005",
+      "seed": 20004,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1428,
+        "y": -0.1323,
+        "yaw_deg": 63.78
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1328,
+        "y": 0.1028
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_006",
+      "seed": 20005,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1458,
+        "y": 0.1935,
+        "yaw_deg": -38.49
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1225,
+        "y": -0.1896
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_007",
+      "seed": 20006,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2458,
+        "y": -0.1403,
+        "yaw_deg": -82.04
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0363,
+        "y": 0.0425
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_008",
+      "seed": 20007,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0907,
+        "y": 0.0368,
+        "yaw_deg": 88.22
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1112,
+        "y": -0.062
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_009",
+      "seed": 20008,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0966,
+        "y": -0.0538,
+        "yaw_deg": 25.44
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0756,
+        "y": 0.1631
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_010",
+      "seed": 20009,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.118,
+        "y": -0.107,
+        "yaw_deg": 50.18
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1665,
+        "y": -0.0065
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_011",
+      "seed": 20010,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.182,
+        "y": -0.0252,
+        "yaw_deg": 86.93
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0178,
+        "y": -0.1415
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_012",
+      "seed": 20011,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0641,
+        "y": -0.0527,
+        "yaw_deg": 14.03
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1167,
+        "y": -0.0703
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_013",
+      "seed": 20012,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2447,
+        "y": -0.1227,
+        "yaw_deg": 25.64
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1106,
+        "y": 0.0217
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_014",
+      "seed": 20013,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2494,
+        "y": -0.1032,
+        "yaw_deg": -47.0
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0818,
+        "y": 0.0934
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_015",
+      "seed": 20014,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1116,
+        "y": -0.1325,
+        "yaw_deg": -54.44
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1003,
+        "y": -0.0795
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_016",
+      "seed": 20015,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0565,
+        "y": 0.1975,
+        "yaw_deg": -67.66
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0714,
+        "y": -0.1532
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_017",
+      "seed": 20016,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1205,
+        "y": 0.113,
+        "yaw_deg": -78.27
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.119,
+        "y": 0.1422
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_018",
+      "seed": 20017,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1824,
+        "y": 0.063,
+        "yaw_deg": -81.11
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0712,
+        "y": 0.107
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_019",
+      "seed": 20018,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.074,
+        "y": 0.0957,
+        "yaw_deg": -86.7
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.199,
+        "y": -0.1733
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_020",
+      "seed": 20019,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1777,
+        "y": -0.1045,
+        "yaw_deg": 17.26
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0176,
+        "y": -0.1016
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_021",
+      "seed": 20020,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1821,
+        "y": -0.1778,
+        "yaw_deg": -86.49
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0928,
+        "y": -0.1371
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_022",
+      "seed": 20021,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1534,
+        "y": -0.0216,
+        "yaw_deg": -58.45
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.005,
+        "y": 0.0216
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_023",
+      "seed": 20022,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0948,
+        "y": -0.0388,
+        "yaw_deg": 52.28
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1019,
+        "y": -0.0923
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_024",
+      "seed": 20023,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2295,
+        "y": -0.0317,
+        "yaw_deg": -9.95
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1671,
+        "y": -0.1213
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_025",
+      "seed": 20024,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1129,
+        "y": -0.1897,
+        "yaw_deg": -46.36
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1949,
+        "y": -0.1995
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_026",
+      "seed": 20025,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1247,
+        "y": -0.1751,
+        "yaw_deg": -52.3
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0327,
+        "y": 0.1941
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_027",
+      "seed": 20026,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2657,
+        "y": 0.008,
+        "yaw_deg": 35.41
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1931,
+        "y": -0.0255
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_028",
+      "seed": 20027,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1584,
+        "y": -0.0446,
+        "yaw_deg": -80.01
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.2152,
+        "y": 0.1654
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_029",
+      "seed": 20028,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0963,
+        "y": 0.1589,
+        "yaw_deg": -1.64
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1111,
+        "y": 0.1634
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_030",
+      "seed": 20029,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1647,
+        "y": -0.1351,
+        "yaw_deg": 84.33
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0206,
+        "y": 0.1617
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_031",
+      "seed": 20030,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1277,
+        "y": 0.051,
+        "yaw_deg": -80.09
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1885,
+        "y": -0.1943
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_032",
+      "seed": 20031,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1245,
+        "y": -0.0918,
+        "yaw_deg": -64.7
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.2387,
+        "y": -0.037
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_033",
+      "seed": 20032,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1756,
+        "y": -0.0515,
+        "yaw_deg": -28.54
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1561,
+        "y": -0.0224
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_034",
+      "seed": 20033,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1495,
+        "y": 0.0996,
+        "yaw_deg": -62.73
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0402,
+        "y": -0.1532
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_035",
+      "seed": 20034,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2564,
+        "y": -0.1692,
+        "yaw_deg": 38.07
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.2055,
+        "y": -0.0632
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_036",
+      "seed": 20035,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0848,
+        "y": -0.0819,
+        "yaw_deg": 10.11
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0406,
+        "y": 0.0104
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_037",
+      "seed": 20036,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0633,
+        "y": 0.0195,
+        "yaw_deg": 33.66
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1166,
+        "y": -0.0132
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_038",
+      "seed": 20037,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1029,
+        "y": -0.0493,
+        "yaw_deg": 41.71
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0486,
+        "y": -0.0087
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_039",
+      "seed": 20038,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0574,
+        "y": 0.1585,
+        "yaw_deg": -37.16
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1391,
+        "y": -0.1768
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_040",
+      "seed": 20039,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1662,
+        "y": -0.0177,
+        "yaw_deg": 13.32
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1044,
+        "y": -0.1224
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_041",
+      "seed": 20040,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1333,
+        "y": -0.0141,
+        "yaw_deg": 45.72
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1575,
+        "y": 0.0891
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_042",
+      "seed": 20041,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1864,
+        "y": -0.0741,
+        "yaw_deg": 81.79
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1261,
+        "y": -0.0619
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_043",
+      "seed": 20042,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2712,
+        "y": 0.1429,
+        "yaw_deg": -80.61
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0257,
+        "y": 0.1007
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_044",
+      "seed": 20043,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1069,
+        "y": -0.0114,
+        "yaw_deg": -64.37
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.2358,
+        "y": 0.1693
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_045",
+      "seed": 20044,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2551,
+        "y": -0.1733,
+        "yaw_deg": 40.9
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0487,
+        "y": -0.1931
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_046",
+      "seed": 20045,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.226,
+        "y": -0.1311,
+        "yaw_deg": 32.08
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1545,
+        "y": 0.1682
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_047",
+      "seed": 20046,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.148,
+        "y": 0.1567,
+        "yaw_deg": 82.39
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1142,
+        "y": 0.134
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_048",
+      "seed": 20047,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0926,
+        "y": 0.0278,
+        "yaw_deg": 55.14
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0251,
+        "y": 0.114
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_049",
+      "seed": 20048,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2802,
+        "y": -0.145,
+        "yaw_deg": 45.44
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1935,
+        "y": 0.0412
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_050",
+      "seed": 20049,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1113,
+        "y": -0.1217,
+        "yaw_deg": -55.88
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0974,
+        "y": 0.0749
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_051",
+      "seed": 20050,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1424,
+        "y": -0.1115,
+        "yaw_deg": -85.22
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0172,
+        "y": 0.1596
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_052",
+      "seed": 20051,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2108,
+        "y": -0.0496,
+        "yaw_deg": -58.87
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.2117,
+        "y": -0.0054
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_053",
+      "seed": 20052,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1906,
+        "y": 0.1534,
+        "yaw_deg": -49.59
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0413,
+        "y": -0.0081
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_054",
+      "seed": 20053,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1335,
+        "y": -0.191,
+        "yaw_deg": 34.09
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0074,
+        "y": 0.0787
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_055",
+      "seed": 20054,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1089,
+        "y": 0.1906,
+        "yaw_deg": -8.24
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1429,
+        "y": -0.1034
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_056",
+      "seed": 20055,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1279,
+        "y": 0.1283,
+        "yaw_deg": -85.04
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0802,
+        "y": -0.1752
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_057",
+      "seed": 20056,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1978,
+        "y": -0.1324,
+        "yaw_deg": -0.12
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0052,
+        "y": -0.0925
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_058",
+      "seed": 20057,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2602,
+        "y": -0.0618,
+        "yaw_deg": 87.89
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.2331,
+        "y": 0.1825
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_059",
+      "seed": 20058,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0748,
+        "y": -0.169,
+        "yaw_deg": 78.9
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1318,
+        "y": -0.1717
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_060",
+      "seed": 20059,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2686,
+        "y": -0.0667,
+        "yaw_deg": -37.89
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1235,
+        "y": 0.0279
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_061",
+      "seed": 20060,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1933,
+        "y": 0.1936,
+        "yaw_deg": 46.84
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.095,
+        "y": 0.0817
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_062",
+      "seed": 20061,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2929,
+        "y": 0.1098,
+        "yaw_deg": 8.1
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1199,
+        "y": -0.1565
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_063",
+      "seed": 20062,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2794,
+        "y": -0.0161,
+        "yaw_deg": -23.9
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1236,
+        "y": -0.0709
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_064",
+      "seed": 20063,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.146,
+        "y": 0.1196,
+        "yaw_deg": -89.64
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1668,
+        "y": 0.1415
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_065",
+      "seed": 20064,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2914,
+        "y": -0.1211,
+        "yaw_deg": 15.07
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1798,
+        "y": 0.1386
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_066",
+      "seed": 20065,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1948,
+        "y": -0.035,
+        "yaw_deg": -4.47
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1664,
+        "y": 0.1266
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_067",
+      "seed": 20066,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1815,
+        "y": 0.1667,
+        "yaw_deg": 17.06
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0506,
+        "y": 0.1244
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_068",
+      "seed": 20067,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2332,
+        "y": 0.016,
+        "yaw_deg": 22.84
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1542,
+        "y": 0.129
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_069",
+      "seed": 20068,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.217,
+        "y": -0.0133,
+        "yaw_deg": 17.69
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.213,
+        "y": -0.0025
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_070",
+      "seed": 20069,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1506,
+        "y": 0.118,
+        "yaw_deg": -43.65
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.216,
+        "y": 0.1015
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_071",
+      "seed": 20070,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1664,
+        "y": -0.0453,
+        "yaw_deg": -62.52
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1679,
+        "y": -0.1543
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_072",
+      "seed": 20071,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1904,
+        "y": 0.0879,
+        "yaw_deg": -34.34
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0825,
+        "y": -0.0008
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_073",
+      "seed": 20072,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2523,
+        "y": -0.0304,
+        "yaw_deg": 69.01
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.205,
+        "y": -0.1961
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_074",
+      "seed": 20073,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0672,
+        "y": 0.1772,
+        "yaw_deg": 73.05
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0739,
+        "y": 0.0954
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_075",
+      "seed": 20074,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2958,
+        "y": 0.1668,
+        "yaw_deg": -76.85
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0029,
+        "y": -0.1477
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_076",
+      "seed": 20075,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2303,
+        "y": 0.0714,
+        "yaw_deg": -1.76
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0899,
+        "y": 0.0136
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_077",
+      "seed": 20076,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2772,
+        "y": 0.1386,
+        "yaw_deg": -20.97
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.029,
+        "y": -0.0863
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_078",
+      "seed": 20077,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2512,
+        "y": -0.1852,
+        "yaw_deg": 34.3
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1397,
+        "y": -0.0146
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_079",
+      "seed": 20078,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1877,
+        "y": -0.0459,
+        "yaw_deg": 75.46
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1391,
+        "y": 0.1331
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_080",
+      "seed": 20079,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2678,
+        "y": -0.0115,
+        "yaw_deg": 21.47
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1164,
+        "y": 0.0255
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_081",
+      "seed": 20080,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1611,
+        "y": 0.033,
+        "yaw_deg": 49.73
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.2342,
+        "y": -0.0516
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_082",
+      "seed": 20081,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.188,
+        "y": 0.0659,
+        "yaw_deg": 25.18
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0195,
+        "y": 0.161
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_083",
+      "seed": 20082,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0584,
+        "y": -0.0392,
+        "yaw_deg": -81.64
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0954,
+        "y": -0.1254
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_084",
+      "seed": 20083,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1715,
+        "y": 0.1608,
+        "yaw_deg": -22.55
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0754,
+        "y": -0.1376
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_085",
+      "seed": 20084,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0712,
+        "y": -0.1634,
+        "yaw_deg": 36.62
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1822,
+        "y": -0.1713
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_086",
+      "seed": 20085,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2815,
+        "y": 0.0312,
+        "yaw_deg": -89.77
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1411,
+        "y": 0.1704
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_087",
+      "seed": 20086,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1215,
+        "y": -0.1912,
+        "yaw_deg": -29.31
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1956,
+        "y": -0.1707
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_088",
+      "seed": 20087,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2928,
+        "y": -0.1732,
+        "yaw_deg": 78.94
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0814,
+        "y": -0.08
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_089",
+      "seed": 20088,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1167,
+        "y": -0.157,
+        "yaw_deg": -45.25
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0801,
+        "y": -0.0127
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_090",
+      "seed": 20089,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2559,
+        "y": -0.0574,
+        "yaw_deg": 70.8
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0282,
+        "y": -0.1407
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_091",
+      "seed": 20090,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0621,
+        "y": 0.1858,
+        "yaw_deg": -62.3
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0683,
+        "y": 0.1012
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k"
+    },
+    {
+      "id": "test_unseen_092",
+      "seed": 20091,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2656,
+        "y": 0.1307,
+        "yaw_deg": 81.85
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1088,
+        "y": -0.1575
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_093",
+      "seed": 20092,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2038,
+        "y": 0.1143,
+        "yaw_deg": 48.59
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.2067,
+        "y": 0.0472
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_094",
+      "seed": 20093,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2003,
+        "y": -0.0143,
+        "yaw_deg": -13.89
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.2316,
+        "y": 0.0687
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_095",
+      "seed": 20094,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2863,
+        "y": 0.1409,
+        "yaw_deg": 16.64
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1841,
+        "y": 0.0357
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_096",
+      "seed": 20095,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.1149,
+        "y": 0.1115,
+        "yaw_deg": 67.37
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1936,
+        "y": -0.1243
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_097",
+      "seed": 20096,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0926,
+        "y": 0.1887,
+        "yaw_deg": -25.85
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1455,
+        "y": -0.1222
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_098",
+      "seed": 20097,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.0791,
+        "y": -0.1275,
+        "yaw_deg": -31.29
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0591,
+        "y": 0.0891
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k"
+    },
+    {
+      "id": "test_unseen_099",
+      "seed": 20098,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.285,
+        "y": -0.1767,
+        "yaw_deg": 79.11
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0922,
+        "y": 0.0661
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_100",
+      "seed": 20099,
+      "task": "approach",
+      "robot_start": {
+        "x": -0.2923,
+        "y": -0.0289,
+        "yaw_deg": 31.54
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0596,
+        "y": -0.1496
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg"
+    },
+    {
+      "id": "test_unseen_101",
+      "seed": 20100,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2734,
+        "y": 0.1429,
+        "yaw_deg": -64.08
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.2382,
+        "y": 0.1806
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2702,
+        "y": -0.1753,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_102",
+      "seed": 20101,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1436,
+        "y": -0.103,
+        "yaw_deg": -37.17
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1039,
+        "y": 0.0962
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2422,
+        "y": 0.172,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_103",
+      "seed": 20102,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1817,
+        "y": 0.0148,
+        "yaw_deg": 78.4
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1503,
+        "y": 0.1709
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1872,
+        "y": -0.0761,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_104",
+      "seed": 20103,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1522,
+        "y": 0.1089,
+        "yaw_deg": 9.7
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1909,
+        "y": -0.1725
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1959,
+        "y": -0.0193,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_105",
+      "seed": 20104,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2419,
+        "y": 0.1883,
+        "yaw_deg": -44.73
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0585,
+        "y": 0.1542
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2566,
+        "y": -0.16,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_106",
+      "seed": 20105,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2119,
+        "y": 0.1387,
+        "yaw_deg": 10.32
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0379,
+        "y": 0.1381
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.1445,
+        "y": -0.0381,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_107",
+      "seed": 20106,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1057,
+        "y": -0.1626,
+        "yaw_deg": 17.43
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1208,
+        "y": -0.1423
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.275,
+        "y": -0.1046,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_108",
+      "seed": 20107,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1611,
+        "y": -0.1974,
+        "yaw_deg": -64.86
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.11,
+        "y": 0.011
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2383,
+        "y": 0.0094,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_109",
+      "seed": 20108,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1586,
+        "y": -0.0889,
+        "yaw_deg": -29.76
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0651,
+        "y": -0.1921
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2179,
+        "y": -0.023,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_110",
+      "seed": 20109,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.253,
+        "y": -0.1533,
+        "yaw_deg": -0.61
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1256,
+        "y": -0.1546
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2489,
+        "y": -0.1092,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_111",
+      "seed": 20110,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2995,
+        "y": 0.0162,
+        "yaw_deg": -54.77
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0173,
+        "y": -0.0707
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2105,
+        "y": 0.1267,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_112",
+      "seed": 20111,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1474,
+        "y": -0.1464,
+        "yaw_deg": -70.07
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1226,
+        "y": -0.1313
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2086,
+        "y": 0.1778,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_113",
+      "seed": 20112,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2099,
+        "y": -0.1224,
+        "yaw_deg": 71.62
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0847,
+        "y": 0.1176
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2583,
+        "y": -0.1361,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_114",
+      "seed": 20113,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2622,
+        "y": -0.0321,
+        "yaw_deg": 32.15
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1263,
+        "y": 0.1505
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1753,
+        "y": 0.0121,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_115",
+      "seed": 20114,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1787,
+        "y": -0.0347,
+        "yaw_deg": 34.74
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0226,
+        "y": 0.0047
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2102,
+        "y": 0.1561,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_116",
+      "seed": 20115,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1317,
+        "y": -0.0833,
+        "yaw_deg": -60.7
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0013,
+        "y": -0.1461
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1623,
+        "y": 0.1059,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_117",
+      "seed": 20116,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.0892,
+        "y": 0.1301,
+        "yaw_deg": 81.29
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1819,
+        "y": 0.0724
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.265,
+        "y": -0.0825,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_118",
+      "seed": 20117,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2211,
+        "y": 0.0019,
+        "yaw_deg": -41.3
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1261,
+        "y": -0.0299
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1564,
+        "y": 0.141,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_119",
+      "seed": 20118,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.094,
+        "y": -0.1629,
+        "yaw_deg": 3.45
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1237,
+        "y": -0.1956
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1494,
+        "y": 0.0543,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_120",
+      "seed": 20119,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1922,
+        "y": 0.106,
+        "yaw_deg": 14.11
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1496,
+        "y": 0.0672
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2472,
+        "y": -0.0855,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_121",
+      "seed": 20120,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1249,
+        "y": 0.0701,
+        "yaw_deg": 2.73
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.187,
+        "y": 0.0115
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2051,
+        "y": 0.1749,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_122",
+      "seed": 20121,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1951,
+        "y": -0.1996,
+        "yaw_deg": -36.15
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1541,
+        "y": -0.0581
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2004,
+        "y": 0.1305,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_123",
+      "seed": 20122,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.107,
+        "y": -0.087,
+        "yaw_deg": 62.4
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0526,
+        "y": -0.0686
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1411,
+        "y": 0.0238,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_124",
+      "seed": 20123,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1376,
+        "y": 0.0193,
+        "yaw_deg": 21.06
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0792,
+        "y": 0.0116
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2525,
+        "y": 0.1233,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_125",
+      "seed": 20124,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1634,
+        "y": -0.1326,
+        "yaw_deg": 55.02
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0216,
+        "y": -0.1372
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2121,
+        "y": 0.1338,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_126",
+      "seed": 20125,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2014,
+        "y": 0.1621,
+        "yaw_deg": -51.97
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0405,
+        "y": -0.0606
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.233,
+        "y": 0.0765,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_127",
+      "seed": 20126,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2895,
+        "y": 0.0837,
+        "yaw_deg": -58.13
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.018,
+        "y": -0.0659
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1798,
+        "y": 0.1234,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_128",
+      "seed": 20127,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.0623,
+        "y": 0.1809,
+        "yaw_deg": -19.56
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.2255,
+        "y": -0.1165
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2721,
+        "y": 0.051,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_129",
+      "seed": 20128,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2563,
+        "y": -0.1642,
+        "yaw_deg": -74.36
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.187,
+        "y": -0.1443
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1728,
+        "y": 0.0275,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_130",
+      "seed": 20129,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1423,
+        "y": -0.0107,
+        "yaw_deg": 18.57
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0801,
+        "y": 0.1771
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.1647,
+        "y": -0.0696,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_131",
+      "seed": 20130,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2937,
+        "y": 0.046,
+        "yaw_deg": 64.7
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0141,
+        "y": -0.1478
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2336,
+        "y": 0.1346,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_132",
+      "seed": 20131,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.085,
+        "y": -0.0528,
+        "yaw_deg": -31.72
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1624,
+        "y": 0.1991
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2295,
+        "y": 0.0246,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_133",
+      "seed": 20132,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1187,
+        "y": -0.045,
+        "yaw_deg": -48.92
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1562,
+        "y": -0.0309
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.164,
+        "y": 0.1586,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_134",
+      "seed": 20133,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2769,
+        "y": 0.0788,
+        "yaw_deg": -71.07
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0504,
+        "y": 0.0511
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2081,
+        "y": 0.16,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_135",
+      "seed": 20134,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.0524,
+        "y": -0.1791,
+        "yaw_deg": -65.34
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1873,
+        "y": 0.1904
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2746,
+        "y": -0.1721,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_136",
+      "seed": 20135,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.112,
+        "y": 0.0966,
+        "yaw_deg": 17.39
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1012,
+        "y": 0.0772
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2186,
+        "y": -0.1038,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_137",
+      "seed": 20136,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2078,
+        "y": -0.1626,
+        "yaw_deg": -64.52
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1588,
+        "y": -0.175
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1999,
+        "y": 0.1296,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_138",
+      "seed": 20137,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1259,
+        "y": 0.0161,
+        "yaw_deg": -53.69
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0487,
+        "y": -0.0303
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.1889,
+        "y": 0.0302,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_139",
+      "seed": 20138,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.0832,
+        "y": -0.1253,
+        "yaw_deg": -36.04
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.2153,
+        "y": 0.1564
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2187,
+        "y": -0.0606,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_140",
+      "seed": 20139,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1792,
+        "y": 0.1905,
+        "yaw_deg": -55.32
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0106,
+        "y": -0.1849
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2736,
+        "y": 0.152,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_141",
+      "seed": 20140,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1621,
+        "y": 0.0896,
+        "yaw_deg": 45.54
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0015,
+        "y": -0.195
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2719,
+        "y": -0.0311,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_142",
+      "seed": 20141,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.0627,
+        "y": 0.0724,
+        "yaw_deg": -87.86
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0711,
+        "y": -0.0319
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2795,
+        "y": 0.0935,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_143",
+      "seed": 20142,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2526,
+        "y": 0.0116,
+        "yaw_deg": -69.83
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1752,
+        "y": 0.1406
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2726,
+        "y": -0.0963,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_144",
+      "seed": 20143,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2353,
+        "y": -0.0867,
+        "yaw_deg": 67.99
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0745,
+        "y": 0.1031
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2701,
+        "y": -0.1658,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_145",
+      "seed": 20144,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2455,
+        "y": 0.0241,
+        "yaw_deg": 26.73
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.073,
+        "y": 0.1002
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2416,
+        "y": -0.1341,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_146",
+      "seed": 20145,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2475,
+        "y": -0.0594,
+        "yaw_deg": 20.8
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0196,
+        "y": 0.0846
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.1507,
+        "y": 0.0709,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_147",
+      "seed": 20146,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1891,
+        "y": -0.153,
+        "yaw_deg": 18.81
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0649,
+        "y": -0.0216
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2607,
+        "y": 0.0339,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_148",
+      "seed": 20147,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2398,
+        "y": -0.0118,
+        "yaw_deg": 31.06
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.2317,
+        "y": 0.1393
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2075,
+        "y": -0.1228,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_149",
+      "seed": 20148,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.238,
+        "y": 0.0056,
+        "yaw_deg": 73.97
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0338,
+        "y": 0.1718
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2232,
+        "y": 0.1712,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_150",
+      "seed": 20149,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2414,
+        "y": 0.0466,
+        "yaw_deg": 82.84
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1988,
+        "y": -0.1994
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.1445,
+        "y": 0.1093,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_151",
+      "seed": 20150,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.16,
+        "y": -0.1221,
+        "yaw_deg": 7.55
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1118,
+        "y": 0.1246
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1711,
+        "y": -0.0717,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_152",
+      "seed": 20151,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2175,
+        "y": 0.1755,
+        "yaw_deg": 41.76
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0366,
+        "y": -0.17
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.269,
+        "y": -0.1624,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_153",
+      "seed": 20152,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1765,
+        "y": 0.1279,
+        "yaw_deg": -4.77
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.024,
+        "y": -0.097
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1761,
+        "y": 0.0584,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_154",
+      "seed": 20153,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1011,
+        "y": -0.0572,
+        "yaw_deg": 46.49
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0921,
+        "y": 0.0238
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1738,
+        "y": 0.1669,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_155",
+      "seed": 20154,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.093,
+        "y": -0.0943,
+        "yaw_deg": 73.76
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0272,
+        "y": 0.0593
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.242,
+        "y": 0.0706,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_156",
+      "seed": 20155,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2163,
+        "y": -0.1494,
+        "yaw_deg": 57.88
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1776,
+        "y": 0.0532
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2004,
+        "y": -0.1541,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_157",
+      "seed": 20156,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1261,
+        "y": -0.1663,
+        "yaw_deg": 42.64
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0613,
+        "y": -0.1566
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1826,
+        "y": -0.0987,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_158",
+      "seed": 20157,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1251,
+        "y": 0.1382,
+        "yaw_deg": 10.52
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0114,
+        "y": -0.1578
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2062,
+        "y": 0.0527,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_159",
+      "seed": 20158,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2419,
+        "y": -0.148,
+        "yaw_deg": 15.55
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0064,
+        "y": 0.0
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1725,
+        "y": -0.1442,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_160",
+      "seed": 20159,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1642,
+        "y": -0.044,
+        "yaw_deg": -73.94
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1728,
+        "y": -0.1593
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2448,
+        "y": 0.006,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_161",
+      "seed": 20160,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1792,
+        "y": 0.1289,
+        "yaw_deg": -65.04
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0895,
+        "y": 0.0847
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2682,
+        "y": -0.1251,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_162",
+      "seed": 20161,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.148,
+        "y": 0.0149,
+        "yaw_deg": -68.49
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.009,
+        "y": -0.0909
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1528,
+        "y": -0.1122,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_163",
+      "seed": 20162,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1466,
+        "y": 0.1838,
+        "yaw_deg": -47.74
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0334,
+        "y": -0.1717
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1682,
+        "y": -0.0817,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_164",
+      "seed": 20163,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1552,
+        "y": 0.1895,
+        "yaw_deg": 20.2
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0844,
+        "y": -0.1389
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2673,
+        "y": 0.1609,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_165",
+      "seed": 20164,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2527,
+        "y": 0.1621,
+        "yaw_deg": 51.38
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1368,
+        "y": -0.1739
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2476,
+        "y": 0.0581,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_166",
+      "seed": 20165,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.0612,
+        "y": -0.0901,
+        "yaw_deg": -2.09
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1523,
+        "y": -0.143
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2011,
+        "y": 0.1223,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_167",
+      "seed": 20166,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1977,
+        "y": -0.1439,
+        "yaw_deg": -9.39
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1376,
+        "y": 0.1022
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1939,
+        "y": -0.1691,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_168",
+      "seed": 20167,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2596,
+        "y": 0.1263,
+        "yaw_deg": 35.04
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0876,
+        "y": -0.0791
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2222,
+        "y": -0.023,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_169",
+      "seed": 20168,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2622,
+        "y": 0.1671,
+        "yaw_deg": -83.81
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0227,
+        "y": -0.0563
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1885,
+        "y": 0.1335,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_170",
+      "seed": 20169,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2966,
+        "y": -0.0693,
+        "yaw_deg": -30.49
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0206,
+        "y": -0.0038
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2369,
+        "y": 0.0676,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_171",
+      "seed": 20170,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.0501,
+        "y": 0.0311,
+        "yaw_deg": -31.17
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.1039,
+        "y": 0.1337
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2029,
+        "y": -0.0038,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_172",
+      "seed": 20171,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.148,
+        "y": 0.0773,
+        "yaw_deg": -1.15
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.2174,
+        "y": 0.0383
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2675,
+        "y": 0.1661,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_173",
+      "seed": 20172,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2142,
+        "y": -0.0988,
+        "yaw_deg": 58.86
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0763,
+        "y": -0.0238
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2367,
+        "y": -0.0877,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_174",
+      "seed": 20173,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1551,
+        "y": -0.1724,
+        "yaw_deg": -69.83
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.031,
+        "y": 0.188
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2211,
+        "y": 0.1563,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_175",
+      "seed": 20174,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2554,
+        "y": -0.0588,
+        "yaw_deg": -16.1
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1708,
+        "y": -0.0142
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2273,
+        "y": 0.1438,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_176",
+      "seed": 20175,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2298,
+        "y": 0.03,
+        "yaw_deg": 27.38
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0351,
+        "y": -0.1455
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1959,
+        "y": 0.1568,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_177",
+      "seed": 20176,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.142,
+        "y": 0.0945,
+        "yaw_deg": -54.31
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.2319,
+        "y": 0.0608
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1982,
+        "y": -0.1593,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_178",
+      "seed": 20177,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1384,
+        "y": -0.14,
+        "yaw_deg": -35.29
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0858,
+        "y": -0.1988
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1435,
+        "y": 0.1497,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_179",
+      "seed": 20178,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1614,
+        "y": 0.1161,
+        "yaw_deg": 27.47
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0383,
+        "y": 0.1203
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1588,
+        "y": 0.0796,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_180",
+      "seed": 20179,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2817,
+        "y": 0.154,
+        "yaw_deg": 61.64
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.214,
+        "y": 0.0028
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2123,
+        "y": -0.1391,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_181",
+      "seed": 20180,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1585,
+        "y": -0.0848,
+        "yaw_deg": -69.14
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.121,
+        "y": 0.0426
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1852,
+        "y": -0.0605,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_182",
+      "seed": 20181,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2646,
+        "y": -0.0143,
+        "yaw_deg": 58.23
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1083,
+        "y": 0.037
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.1526,
+        "y": -0.1578,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_183",
+      "seed": 20182,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.27,
+        "y": 0.0023,
+        "yaw_deg": 39.14
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1161,
+        "y": -0.183
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.27,
+        "y": 0.0718,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_184",
+      "seed": 20183,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.0902,
+        "y": -0.1369,
+        "yaw_deg": -2.81
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1431,
+        "y": -0.0846
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2074,
+        "y": 0.124,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_185",
+      "seed": 20184,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2177,
+        "y": 0.1972,
+        "yaw_deg": 61.66
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0979,
+        "y": 0.1112
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2187,
+        "y": 0.0957,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_186",
+      "seed": 20185,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2267,
+        "y": -0.1566,
+        "yaw_deg": -11.32
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.038,
+        "y": -0.012
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2231,
+        "y": -0.0969,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_187",
+      "seed": 20186,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1612,
+        "y": -0.0548,
+        "yaw_deg": 21.14
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0907,
+        "y": -0.0831
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2732,
+        "y": 0.106,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_188",
+      "seed": 20187,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2413,
+        "y": -0.1072,
+        "yaw_deg": -21.42
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.234,
+        "y": -0.1973
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1435,
+        "y": 0.107,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_189",
+      "seed": 20188,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2527,
+        "y": 0.0614,
+        "yaw_deg": 20.19
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0414,
+        "y": -0.1395
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2568,
+        "y": -0.1499,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_190",
+      "seed": 20189,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1859,
+        "y": -0.0086,
+        "yaw_deg": 86.73
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.1612,
+        "y": 0.123
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2776,
+        "y": 0.0348,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_191",
+      "seed": 20190,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2178,
+        "y": -0.1437,
+        "yaw_deg": 65.44
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1007,
+        "y": 0.1108
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2743,
+        "y": -0.0802,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_192",
+      "seed": 20191,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2242,
+        "y": 0.0872,
+        "yaw_deg": 71.54
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0288,
+        "y": -0.1809
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.1717,
+        "y": -0.1455,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_193",
+      "seed": 20192,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2,
+        "y": 0.0688,
+        "yaw_deg": 51.9
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.0115,
+        "y": 0.1983
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.1843,
+        "y": -0.1408,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_194",
+      "seed": 20193,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2515,
+        "y": -0.1792,
+        "yaw_deg": -83.05
+      },
+      "object_id": "can_silver",
+      "object_pos": {
+        "x": 0.0053,
+        "y": -0.1123
+      },
+      "table_texture": "slate_blue",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2533,
+        "y": 0.1565,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_195",
+      "seed": 20194,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1845,
+        "y": -0.0303,
+        "yaw_deg": 61.97
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0854,
+        "y": 0.1387
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.1811,
+        "y": -0.1225,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_196",
+      "seed": 20195,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2848,
+        "y": -0.0274,
+        "yaw_deg": 32.25
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.1732,
+        "y": -0.1923
+      },
+      "table_texture": "slate_blue",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2017,
+        "y": -0.035,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_197",
+      "seed": 20196,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2094,
+        "y": -0.1267,
+        "yaw_deg": -2.59
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0596,
+        "y": -0.1821
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.202,
+        "y": 0.0864,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_198",
+      "seed": 20197,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1411,
+        "y": -0.0759,
+        "yaw_deg": -40.72
+      },
+      "object_id": "cube_orange",
+      "object_pos": {
+        "x": 0.1491,
+        "y": -0.1375
+      },
+      "table_texture": "patterned_grid",
+      "lighting": "dim_warm_3500k",
+      "goal_zone": {
+        "x": 0.2644,
+        "y": -0.0062,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_199",
+      "seed": 20198,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.2419,
+        "y": 0.1356,
+        "yaw_deg": -13.75
+      },
+      "object_id": "eraser_white",
+      "object_pos": {
+        "x": 0.0309,
+        "y": 0.0576
+      },
+      "table_texture": "slate_blue",
+      "lighting": "bright_cool_7400k",
+      "goal_zone": {
+        "x": 0.2107,
+        "y": 0.0747,
+        "radius_m": 0.04
+      }
+    },
+    {
+      "id": "test_unseen_200",
+      "seed": 20199,
+      "task": "push_to",
+      "robot_start": {
+        "x": -0.1743,
+        "y": -0.0935,
+        "yaw_deg": 4.32
+      },
+      "object_id": "bottle_green",
+      "object_pos": {
+        "x": 0.0133,
+        "y": 0.1789
+      },
+      "table_texture": "wood_walnut_dark",
+      "lighting": "side_shadow_40deg",
+      "goal_zone": {
+        "x": 0.2096,
+        "y": 0.0816,
+        "radius_m": 0.04
+      }
+    }
+  ]
+}
