@@ -1,0 +1,211 @@
+# BOM sơ bộ (GĐ0 — Mục 0.3) kèm kích thước & khối lượng thực tế từ datasheet.
+# Giá ước lượng USD tại thời điểm lập kế hoạch; sẽ cập nhật giá & link mua chốt ở GĐ5/GĐ7.
+items:
+  - id: motor_n20
+    name: "N20 Micro Metal Gearmotor 6V 300RPM (với encoder tùy chọn)"
+    category: motor
+    qty: 4
+    dims_mm: [24.0, 12.0, 10.0]
+    mass_g: 10.0
+    voltage_v: 6.0
+    max_current_ma: 450
+    unit_price_usd: 3.5
+    internal: true
+
+  - id: wheel_28mm
+    name: "Bánh xe cao su đường kính 28 mm, rộng 10 mm"
+    category: motor
+    qty: 4
+    dims_mm: [28.0, 28.0, 10.0]
+    mass_g: 6.0
+    voltage_v: 0.0
+    max_current_ma: 0
+    unit_price_usd: 1.0
+    internal: false
+
+  - id: battery_2s
+    name: "Pin LiPo 2S 7.4V 1200mAh 25C"
+    category: battery
+    qty: 1
+    dims_mm: [58.0, 31.0, 16.0]
+    mass_g: 64.0
+    voltage_v: 7.4
+    max_current_ma: 0
+    unit_price_usd: 9.0
+    internal: true
+
+  - id: driver_tb6612
+    name: "Module driver TB6612FNG dual H-bridge"
+    category: driver
+    qty: 2
+    dims_mm: [21.0, 21.0, 6.0]
+    mass_g: 3.5
+    voltage_v: 5.0
+    max_current_ma: 20
+    unit_price_usd: 2.5
+    internal: true
+
+  - id: mcu_esp32s3
+    name: "ESP32-S3-WROOM-1 (8MB PSRAM, 16MB Flash) dev/carrier board"
+    category: mcu
+    qty: 1
+    dims_mm: [54.0, 26.0, 11.0]
+    mass_g: 12.0
+    voltage_v: 3.3
+    max_current_ma: 350
+    unit_price_usd: 7.5
+    internal: true
+
+  - id: camera_ov2640
+    name: "Camera OV2640 2MP góc rộng ~78° + cáp FPC"
+    category: camera
+    qty: 1
+    dims_mm: [27.0, 27.0, 14.0]
+    mass_g: 6.0
+    voltage_v: 3.3
+    max_current_ma: 140
+    unit_price_usd: 4.0
+    internal: true
+
+  - id: tof_vl53l0x
+    name: "Cảm biến ToF VL53L0X (4 góc đáy, chọn địa chỉ qua chân XSHUT)"
+    category: tof
+    qty: 4
+    dims_mm: [13.5, 11.0, 4.5]
+    mass_g: 1.5
+    voltage_v: 3.3
+    max_current_ma: 20
+    unit_price_usd: 2.2
+    internal: true
+
+  - id: display_ips
+    name: "Màn hình IPS 1.69 inch ST7789 SPI (240x280) hiển thị khuôn mặt"
+    category: display
+    qty: 1
+    dims_mm: [44.0, 32.0, 6.5]
+    mass_g: 14.0
+    voltage_v: 3.3
+    max_current_ma: 60
+    unit_price_usd: 5.5
+    internal: true
+
+  - id: audio_amp
+    name: "Mạch khuếch đại I2S MAX98357A 3W"
+    category: audio
+    qty: 1
+    dims_mm: [19.0, 18.0, 5.5]
+    mass_g: 3.0
+    voltage_v: 5.0
+    max_current_ma: 500
+    unit_price_usd: 2.5
+    internal: true
+
+  - id: audio_speaker
+    name: "Loa mini 28 mm 4 Ohm 3W có hộp cộng hưởng mỏng"
+    category: audio
+    qty: 1
+    dims_mm: [28.0, 28.0, 10.0]
+    mass_g: 13.0
+    voltage_v: 5.0
+    max_current_ma: 0
+    unit_price_usd: 2.0
+    internal: true
+
+  - id: audio_mic
+    name: "Micro MEMS I2S INMP441"
+    category: audio
+    qty: 1
+    dims_mm: [14.0, 14.0, 4.0]
+    mass_g: 1.5
+    voltage_v: 3.3
+    max_current_ma: 5
+    unit_price_usd: 2.5
+    internal: true
+
+  - id: servo_neck_mg90s
+    name: "Servo bánh răng kim loại MG90S (cổ pan & tilt)"
+    category: servo
+    qty: 2
+    dims_mm: [23.0, 12.2, 29.0]
+    mass_g: 14.0
+    voltage_v: 5.0
+    max_current_ma: 700
+    unit_price_usd: 3.0
+    internal: true
+
+  - id: servo_arm_sg90
+    name: "Servo mini SG90 (tay mini cử chỉ shoulder & elbow)"
+    category: servo
+    qty: 2
+    dims_mm: [23.0, 12.2, 29.0]
+    mass_g: 9.0
+    voltage_v: 5.0
+    max_current_ma: 500
+    unit_price_usd: 1.8
+    internal: true
+
+  - id: power_buck_motor_6v
+    name: "Mạch hạ áp Buck 6V 3A riêng cho nhánh 4x motor N20 (max 1.8A)"
+    category: power
+    qty: 1
+    dims_mm: [22.0, 17.0, 7.0]
+    mass_g: 4.5
+    voltage_v: 6.0
+    max_current_ma: 10
+    unit_price_usd: 1.8
+    internal: true
+
+  - id: power_buck_servo_5v
+    name: "Mạch hạ áp Buck 5V 3A riêng cho nhánh 4x servo (2x MG90S + 2x SG90, max 2.4A)"
+    category: power
+    qty: 1
+    dims_mm: [22.0, 17.0, 7.0]
+    mass_g: 4.5
+    voltage_v: 5.0
+    max_current_ma: 10
+    unit_price_usd: 1.8
+    internal: true
+
+  - id: power_buck_logic_5v
+    name: "Mạch hạ áp Buck 5V 3A riêng cho nhánh logic & âm thanh"
+    category: power
+    qty: 1
+    dims_mm: [22.0, 17.0, 7.0]
+    mass_g: 4.5
+    voltage_v: 5.0
+    max_current_ma: 10
+    unit_price_usd: 1.8
+    internal: true
+
+  - id: power_buck_3v3
+    name: "Mạch hạ áp Buck 3.3V 1.5A riêng cho ESP32-S3 + OV2640 + 4x ToF + IPS + Mic (max 635mA)"
+    category: power
+    qty: 1
+    dims_mm: [18.0, 12.0, 5.0]
+    mass_g: 2.5
+    voltage_v: 3.3
+    max_current_ma: 5
+    unit_price_usd: 1.5
+    internal: true
+
+  - id: power_bulk_cap
+    name: "Tụ điện phân lọc nguồn chống brownout 1000uF 16V (nhánh motor, servo và logic)"
+    category: power
+    qty: 3
+    dims_mm: [10.0, 10.0, 20.0]
+    mass_g: 3.0
+    voltage_v: 16.0
+    max_current_ma: 0
+    unit_price_usd: 0.4
+    internal: true
+
+  - id: power_bms_switch
+    name: "Mạch sạc cân bằng 2S USB-C + công tắc nguồn gạt 5A"
+    category: power
+    qty: 1
+    dims_mm: [30.0, 18.0, 10.0]
+    mass_g: 7.0
+    voltage_v: 8.4
+    max_current_ma: 0
+    unit_price_usd: 3.0
+    internal: true
