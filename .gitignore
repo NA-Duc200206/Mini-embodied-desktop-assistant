@@ -1,0 +1,28 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Superpowers scratch workspace
+.superpowers/
+
+# Large experiment artifacts & checkpoints (tracked via metadata/reports)
+experiments/runs/
+*.mp4
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/

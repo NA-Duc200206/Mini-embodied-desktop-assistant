@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "embodied-ai-playground"
+version = "0.1.0"
+description = "Mini Embodied Desktop Assistant — ML-first, hardware-reproducible robotics platform"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pydantic>=2.7,<3",
+    "pyyaml>=6.0,<7",
+    "numpy>=1.26,<3",
+    "gymnasium>=1.0,<2",
+    "mujoco>=3.2,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.6,<1",
+]
+train = [
+    "torch>=2.4,<3",
+    "lerobot>=0.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["interface", "sim", "motion", "brain", "cad"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
