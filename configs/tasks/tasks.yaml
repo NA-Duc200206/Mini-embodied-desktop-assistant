@@ -1,0 +1,66 @@
+# Định nghĩa task, metric và phân loại thất bại (đóng băng ở GĐ0 — Mục 3.3)
+version: 1
+table_default_m:
+  length_x: 0.80
+  width_y: 0.60
+  safe_margin_m: 0.08
+
+tasks:
+  approach:
+    type: learned_v1
+    description: "Tiến tới vật mục tiêu và hướng đầu về phía vật"
+    timeout_s: 20.0
+    success:
+      max_distance_m: 0.08
+      max_heading_err_deg: 20.0
+      must_stay_on_table: true
+    primary_metric: success_rate
+    secondary_metrics:
+      - completion_time_s
+      - path_length_m
+      - reflex_triggers
+
+  push_to:
+    type: learned_v1
+    description: "Đẩy vật vào trọn vùng đích bán kính 4 cm mà không rơi khỏi bàn"
+    timeout_s: 40.0
+    success:
+      goal_radius_m: 0.04
+      object_must_stay_on_table: true
+      robot_must_stay_on_table: true
+    primary_metric: success_rate
+    secondary_metrics:
+      - completion_time_s
+      - edge_contacts
+      - object_dropped
+
+  look_at:
+    type: classic_baseline
+    description: "Bám mục tiêu bằng PID cổ pan/tilt giữ mục tiêu trong ±10% tâm ảnh"
+    timeout_s: 15.0
+    success:
+      center_tolerance_ratio: 0.10
+    primary_metric: pct_time_centered
+    secondary_metrics:
+      - tracking_latency_ms
+      - angular_jitter_deg
+
+failure_reasons:
+  - timeout
+  - fell_off
+  - lost_target
+  - collision
+  - other
+
+frozen_splits:
+  test_seen:
+    file: test_seen.json
+    count: 200
+    master_seed: 20260001
+  test_unseen:
+    file: test_unseen.json
+    count: 200
+    master_seed: 20260002
+  test_real:
+    file: test_real.yaml
+    count: 30

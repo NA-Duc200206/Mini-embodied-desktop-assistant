@@ -1,0 +1,65 @@
+# Nguồn sự thật duy nhất (Single Source of Truth) cho sim, CAD, firmware và policy.
+# Không hard-code kích thước, khối lượng, giới hạn khớp hay tham số cảm biến ở nơi khác.
+robot:
+  name: mini_desk_assistant
+  scale: 1.0                          # 1.0 = bản thu nhỏ; 1.3 = reference build lớn hơn
+  body:
+    length_m: 0.115
+    width_m: 0.067
+    height_m: 0.094
+    mass_kg: 0.48                     # tổng khối lượng lắp hoàn chỉnh (BOM + vỏ PLA @ scale hiện hành; MJCF GĐ1 phân bổ link cộng lại = mass_kg, không cộng trùng)
+    com_offset_m: [0.0, 0.0, -0.01]   # trọng tâm thấp (pin sát đáy)
+    wall_thickness_m: 0.0025          # độ dày vỏ in 3D PLA (2.5 mm)
+  base:
+    wheels: 4
+    wheel_diameter_m: 0.028
+    wheel_friction: 1.0
+    motor: n20
+    max_wheel_speed_rad_s: 20.0
+    drive: differential_4wd           # trái/phải, mỗi bên 2 bánh cùng lệnh
+  neck:
+    joints:
+      - name: neck_pan
+        range_deg: [-90.0, 90.0]
+        max_speed_deg_s: 180.0
+        max_torque_nm: 0.18           # MG90S ~1.8 kg.cm ở 4.8-5V
+      - name: neck_tilt
+        range_deg: [-30.0, 45.0]
+        max_speed_deg_s: 180.0
+        max_torque_nm: 0.18
+  arm:
+    policy_enabled: false             # Quy tắc 10: KHÔNG đưa tay mini vào policy v1
+    joints:                           # chỉ dùng cho cử chỉ kịch bản ở v1
+      - name: arm_shoulder
+        range_deg: [-20.0, 120.0]
+        max_speed_deg_s: 200.0
+        max_torque_nm: 0.12           # SG90 ~1.2-1.5 kg.cm
+      - name: arm_elbow
+        range_deg: [0.0, 120.0]
+        max_speed_deg_s: 200.0
+        max_torque_nm: 0.12
+  sensors:
+    head_camera:
+      resolution: [224, 224]          # [H, W]; thử thêm 96x96 và 128x128 trong ablation
+      fov_deg: 78.0
+      fps: 15
+      mount: head                     # quay theo khớp cổ
+    edge_tof:                         # 4 góc đáy (FL, FR, RL, RR), hướng xuống
+      count: 4
+      range_m: [0.01, 0.20]
+      edge_threshold_m: 0.04
+      noise_std_m: 0.003
+      dropout_prob: 0.01
+      inset_ratio: 0.85               # khoảng cách từ tâm tới góc gắn cảm biến theo tỉ lệ nửa thân
+    imu: optional
+  compute:
+    mcu: esp32-s3
+    inference: pc_gpu                 # inference trên PC, huấn luyện trên server GPU
+  control:
+    policy_hz: 15
+    chunk_len: 10                     # số bước mỗi action chunk
+    mcu_loop_hz: 50
+    comm_timeout_ms: 300              # mất kết nối quá ngưỡng -> dừng an toàn
+  latency_ms:
+    min: 50
+    max: 150                          # cập nhật bằng số đo thực tế ở GĐ5
