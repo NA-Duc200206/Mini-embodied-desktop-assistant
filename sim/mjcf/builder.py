@@ -92,13 +92,14 @@ def build_robot_body_xml(
     chassis_h = 0.60 * sb.height_m
     chassis_center_z = z_bottom + chassis_bottom_offset + 0.5 * chassis_h
     chassis_top_z = z_bottom + chassis_bottom_offset + chassis_h
-    chassis_inertia = _box_inertia(chassis_mass, sb.length_m, sb.width_m, chassis_h)
-    chassis_half = (0.5 * sb.length_m, 0.5 * sb.width_m, 0.5 * chassis_h)
+    chassis_width_m = 0.60 * sb.width_m
+    chassis_inertia = _box_inertia(chassis_mass, sb.length_m, chassis_width_m, chassis_h)
+    chassis_half = (0.5 * sb.length_m, 0.5 * chassis_width_m, 0.5 * chassis_h)
 
     wheel_r = 0.5 * spec.base.wheel_diameter_m * s
-    wheel_w = 0.010 * s
-    wheel_x = 0.35 * sb.length_m
-    wheel_y = 0.5 * sb.width_m + 0.5 * wheel_w + 0.001 * s
+    wheel_w = 0.008 * s
+    wheel_x = 0.30 * sb.length_m
+    wheel_y = 0.38 * sb.width_m
     wheel_z = z_bottom + wheel_r - ground_clearance
     wheel_inertia = _wheel_inertia(wheel_mass, wheel_r, wheel_w)
     wheel_friction = f"{spec.base.wheel_friction:.6g} 0.005 0.0001"
@@ -130,7 +131,7 @@ def build_robot_body_xml(
     cam_fov = spec.sensors.head_camera.fov_deg
 
     arm_mount_x = 0.0
-    arm_mount_y = -(0.5 * sb.width_m + 0.006 * s)
+    arm_mount_y = -(0.5 * chassis_width_m + 0.005 * s)
     arm_mount_z = chassis_center_z + 0.18 * chassis_h
     arm_upper_len = 0.25 * sb.height_m
     arm_forearm_len = 0.22 * sb.height_m
@@ -240,8 +241,8 @@ def build_robot_actuators_and_sensors_xml(spec: RobotSpec) -> str:
     )
 
     pos_actuators = (
-        ("act_neck_pan", "neck_pan", "2.0", pan_range, pan_torque),
-        ("act_neck_tilt", "neck_tilt", "2.0", tilt_range, tilt_torque),
+        ("act_neck_pan", "neck_pan", "0.8", pan_range, pan_torque),
+        ("act_neck_tilt", "neck_tilt", "0.8", tilt_range, tilt_torque),
         ("act_arm_shoulder", "arm_shoulder", "1.5", shoulder_range, shoulder_torque),
         ("act_arm_elbow", "arm_elbow", "1.5", elbow_range, elbow_torque),
     )
