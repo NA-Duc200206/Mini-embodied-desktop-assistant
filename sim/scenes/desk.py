@@ -70,9 +70,12 @@ def parse_tof_readings(raw_sensordata: np.ndarray, spec: RobotSpec) -> np.ndarra
     if arr.shape != (4,):
         raise ValueError(f"Expected 4 ToF readings, got shape {arr.shape}")
 
+    min_range = np.float32(spec.sensors.edge_tof.range_m[0])
     max_range = np.float32(spec.sensors.edge_tof.range_m[1])
     invalid_mask = (~np.isfinite(arr)) | (arr < 0.0)
     cleaned = np.where(invalid_mask, max_range, arr)
+    near_surface = np.isfinite(arr) & (arr > 0.0) & (arr < min_range)
+    cleaned = np.where(near_surface, min_range, cleaned)
     return np.minimum(cleaned, max_range).astype(np.float32, copy=False)
 
 
