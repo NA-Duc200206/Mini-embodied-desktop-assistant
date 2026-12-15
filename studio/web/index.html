@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Embodied Desktop Assistant — Web Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Mini Embodied Desktop Assistant — 3D Web Studio</span>
+      </div>
+      <div class="status-group">
+        <span id="ws-status" class="pill pill-warn">WS: Connecting</span>
+        <span id="reflex-status" class="pill pill-ok">Safety: OK</span>
+        <span id="time-readout" class="mono">t = 0.00 s</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel viewport-panel">
+        <div id="viewport-3d"></div>
+        <div class="viewport-hint">
+          Drag: Orbit &middot; Scroll: Zoom &middot; Keys: W/S Drive, A/D Turn, Arrows Neck, Space E-STOP, R Reset
+        </div>
+      </section>
+
+      <aside class="hud-column">
+        <section class="panel card">
+          <div class="card-title">Head Camera</div>
+          <img id="camera-feed" alt="Robot Head Camera" />
+        </section>
+
+        <section class="panel card">
+          <div class="card-title">
+            <span>Virtual Face</span>
+            <span id="emotion-label" class="mono">neutral</span>
+          </div>
+          <canvas id="face-canvas" width="280" height="120"></canvas>
+          <div class="emotion-grid">
+            <button data-emotion="neutral">Neutral</button>
+            <button data-emotion="happy">Happy</button>
+            <button data-emotion="thinking">Thinking</button>
+            <button data-emotion="listening">Listening</button>
+            <button data-emotion="alert">Alert</button>
+            <button data-emotion="sleepy">Sleepy</button>
+          </div>
+        </section>
+
+        <section class="panel card">
+          <div class="card-title">Edge ToF Sensors (FL / FR / RL / RR)</div>
+          <div id="tof-bars" class="tof-grid"></div>
+        </section>
+
+        <section class="panel card">
+          <div class="card-title">Teleop &amp; Safety Controls</div>
+          <div class="teleop-pad">
+            <button data-action="0.6,0.6,0,0">W &uarr; Fwd</button>
+            <button data-action="-0.5,0.5,0,0">A &larr; Left</button>
+            <button data-action="0.5,-0.5,0,0">D &rarr; Right</button>
+            <button data-action="-0.6,-0.6,0,0">S &darr; Back</button>
+          </div>
+          <div class="safety-row">
+            <button id="btn-estop" class="btn-danger">E-STOP (Space)</button>
+            <button id="btn-reset" class="btn-secondary">Reset (R)</button>
+          </div>
+          <div id="joints-readout" class="mono small-readout"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
