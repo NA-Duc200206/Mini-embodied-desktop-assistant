@@ -194,7 +194,7 @@ def build_desk_scene_mjcf(
     return (
         f'<mujoco model="{robot_spec.name}_desk_scene">\n'
         '  <compiler angle="radian" autolimits="true"/>\n'
-        '  <option timestep="0.002" gravity="0 0 -9.81"/>\n'
+        '  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>\n'
         "  <visual>\n"
         f'    <global offwidth="{cam_w}" offheight="{cam_h}"/>\n'
         "  </visual>\n"
