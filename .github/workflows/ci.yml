@@ -29,5 +29,12 @@ jobs:
       - name: Verify frozen test checksums
         run: uv run python scripts/generate_frozen_tests.py --verify
 
+      - name: Install OSMesa for headless MuJoCo rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libosmesa6-dev libgl1
+
       - name: Run pytest
+        env:
+          MUJOCO_GL: osmesa
         run: uv run pytest -v
