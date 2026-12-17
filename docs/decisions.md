@@ -68,3 +68,16 @@ Ghi lại mọi quyết định thiết kế quan trọng của dự án theo Qu
 - **Lý do:** Đảm bảo 100% dataset sinh ở GĐ2 (sim) và GĐ6 (teleop thật) có cùng tensor shape/feature name với LeRobot, và policy không bao giờ phụ thuộc ngầm vào trạng thái đặc quyền hay API MuJoCo/socket.
 - **Phương án đã bỏ:**
   - Đưa khớp tay vào không gian hành động policy (làm tăng chiều tìm kiếm và không cần cho `approach`/`push_to` ở v1).
+
+---
+
+## ADR-007: Điều chỉnh tỷ lệ kích thước vật thể trên bàn (`mug`, `sticky_note`) cho tương thích hình học `approach`/`push_to`
+
+- **Ngày:** 2026-12-17
+- **Quyết định:** Giữ nguyên các ngưỡng đóng băng trong `configs/tasks/tasks.yaml` (`max_distance_m: 0.08 m`, `goal_radius_m: 0.04 m`) và kích thước thân robot `scale: 1.0` (`length_m: 0.115 m`, nửa chiều dài `0.0575 m`), đồng thời thu nhỏ kích thước vật mẫu trên bàn trong `sim/scenes/desk.py` và đồng bộ mesh trong `studio/web/app.js`:
+  - `mug` (`mug_red`, `bottle_green`, `can_silver`): bán kính `0.028 m → 0.018 m` (đường kính `3.6 cm`, giữ nguyên chiều cao `7.0 cm`).
+  - `sticky_note` (`sticky_note_yellow`, `eraser_white`): nửa kích thước `(0.038, 0.038, 0.003) → (0.025, 0.025, 0.002)` (`5.0 × 5.0 cm`).
+- **Lý do:** Với bán kính `mug` cũ `0.028 m`, khoảng cách tiếp xúc va chạm cứng tối thiểu từ tâm thân robot (`half_x = 0.0575 m`) tới tâm vật là `0.0575 + 0.028 = 0.0855 m > 0.0800 m`, khiến nhiệm vụ `approach` bất khả thi về mặt hình học (`0/64` trên `mug_red`/`bottle_green`/`can_silver`). Tương tự, `sticky_note` cũ rộng `7.6 × 7.6 cm` (`0.046 + 0.038 = 0.084 m`) gây kẹt mũi hoặc vượt quá bán kính vùng đích `0.04 m` của `push_to`. Sau điều chỉnh, khoảng cách va chạm tối thiểu đạt `0.0755 m` (`mug`) và `0.071 m` (`sticky_note`), tương thích với cả `approach` lẫn `push_to` mà không làm thay đổi ngưỡng đóng băng từ Giai đoạn 0.
+- **Phương án đã bỏ:**
+  - Nới lỏng `max_distance_m` hoặc `goal_radius_m` trong `configs/tasks/tasks.yaml` (vi phạm Quy tắc 6 về đóng băng metric GĐ0).
+  - Rút ngắn chiều dài thân robot trong `robot_spec.yaml` (phá vỡ ngân sách thể tích CAD/BOM đã chốt ở ADR-005).
