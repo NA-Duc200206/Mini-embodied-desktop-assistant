@@ -115,7 +115,7 @@ function buildSceneFromPayload(payload) {
     } else if (obj.kind === "pen") {
       geo = new THREE.CylinderGeometry(0.005, 0.005, 0.12, 12);
     } else if (obj.kind === "sticky_note") {
-      geo = new THREE.BoxGeometry(0.05, 0.05, 0.004);
+      geo = new THREE.BoxGeometry(0.038, 0.038, 0.006);
     } else {
       geo = new THREE.BoxGeometry(0.04, 0.04, 0.04);
     }
