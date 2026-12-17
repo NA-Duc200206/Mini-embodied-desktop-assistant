@@ -107,10 +107,11 @@ def _build_object_xml(obj: TableObjectSpec, table_top_z: float) -> str:
         radius, half_len = 0.005, 0.06
         center_z = table_top_z + radius + clearance
         inertia = _box_inertia(obj.mass_kg, 2.0 * radius, 2.0 * half_len, 2.0 * radius)
+        pen_friction_str = f"{obj.friction:.6g} 0.005 0.015"
         geom_xml = (
-            f'<geom name="obj_{obj.id}_geom" type="capsule" '
+            f'<geom name="obj_{obj.id}_geom" type="capsule" condim="6" '
             f'fromto="0 -{half_len:.6g} 0 0 {half_len:.6g} 0" size="{radius:.6g}" '
-            f'friction="{friction_str}" rgba="{rgba_str}"/>'
+            f'friction="{pen_friction_str}" rgba="{rgba_str}"/>'
         )
     else:  # sticky_note
         half = (0.038, 0.038, 0.003)
