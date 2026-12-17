@@ -95,6 +95,14 @@ def build_robot_body_xml(
     chassis_width_m = 0.60 * sb.width_m
     chassis_inertia = _box_inertia(chassis_mass, sb.length_m, chassis_width_m, chassis_h)
     chassis_half = (0.5 * sb.length_m, 0.5 * chassis_width_m, 0.5 * chassis_h)
+    pusher_clearance = 0.0015 * s
+    pusher_h = ground_clearance + chassis_bottom_offset - pusher_clearance
+    pusher_pos = (
+        0.44 * sb.length_m,
+        0.0,
+        z_bottom - ground_clearance + pusher_clearance + 0.5 * pusher_h,
+    )
+    pusher_half = (0.002 * s, 0.39 * sb.width_m, 0.5 * pusher_h)
 
     wheel_r = 0.5 * spec.base.wheel_diameter_m * s
     wheel_w = 0.008 * s
@@ -174,6 +182,9 @@ def build_robot_body_xml(
         f'diaginertia="{_fmt_vec(chassis_inertia)}"/>\n'
         f'      <geom name="chassis_geom" type="box" pos="0 0 {chassis_center_z:.6g}" '
         f'size="{_fmt_vec(chassis_half)}" rgba="0.92 0.93 0.95 1"/>\n'
+        f'      <geom name="front_pusher_geom" type="box" pos="{_fmt_vec(pusher_pos)}" '
+        f'size="{_fmt_vec(pusher_half)}" friction="0.3 0.005 0.0001" '
+        'rgba="0.25 0.28 0.32 1"/>\n'
         f"{tof_sites_xml}\n"
         f"{wheels_xml}\n"
         f'      <body name="neck_yaw_link" pos="{0.10 * sb.length_m:.6g} 0 {chassis_top_z:.6g}">\n'
