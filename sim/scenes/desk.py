@@ -114,7 +114,7 @@ def _build_object_xml(obj: TableObjectSpec, table_top_z: float) -> str:
             f'friction="{pen_friction_str}" rgba="{rgba_str}"/>'
         )
     else:  # sticky_note
-        half = (0.025, 0.025, 0.002)
+        half = (0.019, 0.019, 0.003)
         center_z = table_top_z + half[2] + clearance
         inertia = _box_inertia(obj.mass_kg, 2.0 * half[0], 2.0 * half[1], 2.0 * half[2])
         geom_xml = (

@@ -223,9 +223,9 @@ class PushToExpert:
             else (1.0, -1.0)
         )
         for min_d in (0.105, 0.092, 0.070):
-            for deg in range(15, 130, 5):
-                best: tuple[float, float, float, float, float] | None = None
-                for sign in signs:
+            per_sign: dict[float, tuple[int, float, float, float, float]] = {}
+            for sign in signs:
+                for deg in range(15, 130, 5):
                     rad = math.radians(sign * deg)
                     c, s = math.cos(rad), math.sin(rad)
                     cux = c * ux_raw - s * uy_raw
@@ -239,13 +239,21 @@ class PushToExpert:
                         continue
                     center_dot = -(ox * cux + oy * cuy)
                     score = next_m + 0.35 * center_dot
-                    if self._wall_sign is not None and sign == self._wall_sign:
-                        score += 0.06
-                    if best is None or score > best[0]:
-                        best = (score, cux, cuy, min(d_c, 0.125), sign)
-                if best is not None:
-                    self._wall_sign = best[4]
-                    return best[1], best[2], best[3]
+                    per_sign[sign] = (deg, score, cux, cuy, min(d_c, 0.125))
+                    break
+            if not per_sign:
+                continue
+            # Keep committed wall-scoop side within 20 deg hysteresis to avoid mid-push ping-pong.
+            if self._wall_sign is not None and self._wall_sign in per_sign:
+                ws = self._wall_sign
+                opp = -ws
+                if opp not in per_sign or per_sign[ws][0] <= per_sign[opp][0] + 20:
+                    _, _, cux, cuy, dc = per_sign[ws]
+                    return cux, cuy, dc
+            best_sign = min(per_sign, key=lambda sg: (per_sign[sg][0], -per_sign[sg][1]))
+            _, _, cux, cuy, dc = per_sign[best_sign]
+            self._wall_sign = best_sign
+            return cux, cuy, dc
 
         return ux_raw, uy_raw, max(0.068, d_avail)
 
