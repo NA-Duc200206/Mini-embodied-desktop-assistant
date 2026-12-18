@@ -1,25 +1,58 @@
-# Mini Embodied Desktop Assistant (`embodied-ai-playground`)
+# Mini Embodied Desktop Assistant
 
-Trợ lý AI để bàn có thân xác (robot mini 4 bánh + cổ pan/tilt + màn hình mặt + camera đầu + mic/loa + tay mini) theo hướng **ML-first, hardware-reproducible**: học và kiểm chứng kỹ năng robot trong mô phỏng trước, phát triển song song tầng âm thanh/hội thoại qua `RobotInterface`, sau đó mới triển khai lên phần cứng thật dưới lớp phản xạ an toàn.
+Mini Embodied Desktop Assistant là dự án nghiên cứu và tạo mẫu một trợ lý AI để bàn có thân robot. Robot hướng đến khả năng nghe và trò chuyện với người dùng, quan sát các vật trên bàn, rồi thực hiện những tương tác đơn giản như tiến đến một vật hoặc đẩy vật vào vùng đích.
 
-Xem lộ trình đầy đủ tại [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) và kiến trúc tích hợp đầu-cuối tại [`docs/integration_architecture.md`](docs/integration_architecture.md).
+## Tổng quan
 
-## Trạng thái hiện tại của dự án
+Phần mềm tách việc hiểu yêu cầu ngôn ngữ khỏi việc điều khiển chuyển động. Yêu cầu bằng giọng nói hoặc văn bản được chuyển thành một kỹ năng có cấu trúc, kiểm tra với ngữ cảnh bàn, rồi gửi qua giao diện robot chung. Mô phỏng MuJoCo biểu diễn robot, cảm biến, vật thể và mặt bàn; cùng giao diện điều khiển được dùng cho các backend mô phỏng và phần cứng. Lớp phản xạ an toàn có thể ghi đè lệnh chuyển động khi phát hiện mép bàn, lỗi cảm biến hoặc mất liên lạc.
 
-| Thành phần / Giai đoạn | Trạng thái | Ghi chú |
-|---|---|---|
-| **GĐ0 — Nền móng** (`robot_spec.yaml`, `RobotInterface`, giao thức MCU, BOM, frozen tests) | **Đạt (PASS)** | [`experiments/phase0_report.md`](experiments/phase0_report.md) |
-| **GĐ1 — Mô phỏng MuJoCo** (MJCF, bàn có mép thật, DR, `ApproachEnv`, `PushToEnv`, `SafetyReflex`, Web Studio) | **Đạt (PASS)** | [`experiments/phase1_report.md`](experiments/phase1_report.md) |
-| **GĐ2 — Expert & Baseline** (`ApproachExpert`, `PushToExpert`, `LeRobotEpisodeWriter`, eval harness) | **Đạt một phần (PARTIAL)** | Đạt expert & pipeline thu demo ([`experiments/phase2_report.md`](experiments/phase2_report.md)); mục `2.3` (baseline cổ điển) nằm ở nhánh `feat/classic-vision-beaslines` (PR #20 đóng chưa merge vào `dev`). |
-| **GĐ3 — Huấn luyện Policy** (`PolicySkillRunner`, cổng chuyển Sim-to-Real) | **Khung thực thi / Chưa train** | Đã có runner & gate đo được (`motion/learned/policy_runner.py`); chưa sinh 1k–10k demo và chưa train ACT. |
-| **GĐ4 — Bộ não trợ lý** (`brain/{audio,vlm,dialog,planner}`) | **Khung tích hợp tối thiểu** | Đã chạy được luồng `giọng nói -> STT -> VLM JSON -> Planner -> RobotInterface -> TTS` trong mô phỏng; chưa gắn model thật (`Silero VAD`, `faster-whisper`, `Piper`/`edge-tts`, VLM GPU/API) và chưa chạy DoD 20 hội thoại. |
-| **GĐ5–7 — Phần cứng, Sim-to-Real, Đóng gói** | **Skeleton / Kế hoạch** | `interface/real_backend.py` là stub `NotImplementedError`; `firmware/` mới có `.gitkeep`. |
+Dự án kết hợp các phần chính sau:
 
-## Cài đặt môi trường
+- Nhận biết hoạt động giọng nói, chuyển lời nói thành văn bản, quản lý ngữ cảnh hội thoại, diễn giải yêu cầu có cấu trúc và phản hồi bằng giọng nói.
+- Giao diện robot dùng chung cho mô phỏng và phần cứng.
+- Mô hình MuJoCo của robot, bàn, vật thể, cảm biến, cơ cấu chấp hành, độ trễ và biến thiên môi trường.
+- Kỹ năng robot cổ điển và học máy để tiếp cận, đẩy vật.
+- Ghi log thí nghiệm, các tình huống đánh giá cố định và công cụ quan sát mô phỏng trên trình duyệt.
+- Thiết kế phần cứng tham chiếu dựa trên thông số robot và ngân sách linh kiện.
 
-Dự án cố định **Python 3.12** qua [`uv`](https://docs.astral.sh/uv/) để đồng nhất giữa máy cá nhân và server huấn luyện.
+## Cấu trúc phần mềm
 
-### 1. Máy cá nhân (phát triển, mô phỏng, inference & kiểm thử)
+```text
+.
+├── brain/                  # Âm thanh, hội thoại, diễn giải và lập kế hoạch kỹ năng
+├── cad/                    # BOM và ngân sách kích thước/khối lượng
+├── configs/
+│   ├── randomization/      # Preset randomization cho mô phỏng
+│   └── tasks/              # Định nghĩa tác vụ và bộ tình huống đánh giá
+├── docs/                   # Kiến trúc, giao thức và hợp đồng giao diện
+├── experiments/            # Log và báo cáo thí nghiệm
+├── interface/              # RobotInterface, backend, giao thức và kiểu dữ liệu
+├── motion/
+│   ├── classic/            # Bộ dò màu, visual servo và PID look_at
+│   ├── expert/             # Expert dùng trạng thái đặc quyền
+│   ├── learned/            # Dataset và giao diện policy học máy
+│   └── reflex/             # Phản xạ an toàn
+├── scripts/                # Thu demo, đánh giá và kiểm chứng mô phỏng
+├── sim/                    # Mô hình MuJoCo, cảnh và môi trường Gymnasium
+├── studio/                 # Web Studio cho mô phỏng
+├── tests/                  # Kiểm thử module và tích hợp
+├── robot_spec.yaml         # Thông số vật lý chuẩn của robot
+└── pyproject.toml          # Phụ thuộc và cấu hình công cụ
+```
+
+## Cách các công nghệ được dùng
+
+Phần mềm được viết bằng **Python**. Luồng xử lý một yêu cầu đi từ âm thanh/văn bản qua quản lý hội thoại và bộ diễn giải để tạo hành động có cấu trúc; planner chọn kỹ năng, sau đó kỹ năng gửi lệnh qua `RobotInterface`. Pipeline âm thanh hiện dùng các giao diện VAD/STT/TTS có thể thay thế adapter, kèm adapter giả lập xác định để chạy offline và kiểm thử.
+
+**MuJoCo** mô phỏng thân robot, bàn, vật thể, cảm biến và cơ cấu chấp hành. **Gymnasium** bọc backend mô phỏng thành môi trường có observation, action, reset và step, để chạy các tác vụ tiếp cận/đẩy vật và thu dữ liệu. Cấu hình cảnh, tác vụ và randomization nằm trong YAML; `robot_spec.yaml` là nguồn thông số vật lý dùng chung. **NumPy** xử lý mảng cảm biến/ảnh và tính toán số, còn **Pydantic** kiểm tra cấu trúc dữ liệu và đặc tả robot.
+
+`RobotInterface` tách kỹ năng khỏi nơi chạy: cùng một luồng điều khiển có thể dùng backend MuJoCo hoặc backend phần cứng. Trong lớp chuyển động, các bộ điều khiển cổ điển và expert cung cấp cách chạy/thu demo; `motion/learned` lưu dataset và điểm tích hợp để nạp policy đã huấn luyện. **PyTorch** và **LeRobot** được khai báo như phụ thuộc tùy chọn cho quy trình huấn luyện, nên có thể huấn luyện riêng rồi tích hợp policy vào runner.
+
+Web Studio dùng **Three.js** để dựng hình robot và cảnh trong trình duyệt; server Python cung cấp trạng thái mô phỏng qua HTTP/WebSocket. **uv** quản lý môi trường và phụ thuộc; **pytest** chạy kiểm thử, **Ruff** kiểm tra quy tắc mã nguồn.
+
+## Chạy kiểm thử
+
+Cài môi trường phát triển và chạy lint, kiểm tra bộ tình huống cố định cùng test suite:
 
 ```bash
 uv sync --extra dev
@@ -27,42 +60,3 @@ uv run ruff check .
 uv run python scripts/generate_frozen_tests.py --verify
 uv run pytest -v
 ```
-
-### 2. Server GPU từ xa (sinh dataset headless & huấn luyện LeRobot/ACT)
-
-```bash
-uv sync --extra train
-export MUJOCO_GL=egl
-```
-
-## Lệnh kiểm chứng và mô phỏng thường dùng
-
-```bash
-# Kiểm tra ổn định vật lý, phản xạ mép bàn, throughput & bảng mô-men khớp
-uv run --no-sync python scripts/verify_simulation.py --full
-
-# Thu thập demo từ expert ở định dạng tương thích LeRobot
-uv run --no-sync python scripts/collect_demos.py --task approach --num-demos 20 --randomization full --workers 4
-
-# Đánh giá trên bộ kịch bản đóng băng (tạo log JSONL có thể tái hiện)
-uv run --no-sync python scripts/evaluate_phase2.py --splits test_seen test_unseen --randomization none
-
-# Khởi chạy Three.js Web Studio (camera đầu, mặt ảo, ToF, teleop)
-uv run --no-sync python -m studio.server
-```
-
-## Cấu trúc chính
-
-- `robot_spec.yaml` — Nguồn sự thật vật lý duy nhất cho sim, CAD, firmware và policy.
-- `interface/` — `RobotInterface`, schema quan sát/hành động (`Observation`, `ActionChunk`), codec giao thức PC↔MCU, `SimRobotBackend` (MuJoCo), `RealRobotBackend` (stub GĐ5), logger JSONL.
-- `sim/` — Bộ sinh MJCF (`mjcf/`), scene bàn và đồ vật (`scenes/`), mô hình động cơ/trễ/nhiễu/DR (`models/`), Gymnasium `ApproachEnv`/`PushToEnv` (`envs/`).
-- `motion/` — `SafetyReflex` (`reflex/`), `ApproachExpert`/`PushToExpert` (`expert/`), `LeRobotEpisodeWriter`/`PolicySkillRunner`/cổng Sim-to-Real (`learned/`), và vị trí baseline cổ điển (`classic/`).
-- `brain/` — Bộ não trợ lý: pipeline âm thanh (`audio/`), VLM JSON schema & retry (`vlm/`), quản lý hội thoại & ngữ cảnh bàn (`dialog/`), planner & orchestrator (`planner/`).
-- `studio/` — Three.js Web Studio (HTTP + WebSocket 15 Hz).
-- `scripts/` — Kiểm chứng sim, sinh/kiểm tra frozen tests, thu demo, đánh giá GĐ2.
-- `configs/` — Preset randomization (`none`/`light`/`full`), định nghĩa task, bộ test đóng băng (`test_seen`, `test_unseen`, `test_real`), cấu hình train (`train/`).
-- `cad/` — BOM sơ bộ (`bom.yaml`) và công cụ tính ngân sách thể tích/khối lượng (`budget.py`).
-- `firmware/` — Vị trí firmware ESP32-S3 (GĐ5).
-- `docs/` — Đặc tả dự án, hợp đồng giao diện, kiến trúc tích hợp, giao thức PC↔MCU, sơ đồ khối, nhật ký quyết định (`decisions.md`).
-- `experiments/` — Báo cáo cổng DoD theo từng giai đoạn và kết quả thí nghiệm.
-- `tests/` — Bộ test tự động `pytest` (bao gồm kiểm tra AST ranh giới kiến trúc).

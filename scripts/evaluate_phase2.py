@@ -213,7 +213,7 @@ def _run_look_at_episode(
     latency_ms = float(metrics["tracking_latency_ms"])
     jitter_deg = float(metrics["angular_jitter_deg"])
 
-    success = pct > 0.0
+    success = pct >= 80.0
     failure_reason = None if success else FailureReason.LOST_TARGET
     steps_taken = getattr(env, "_step_count", max_steps)
     backend = getattr(env, "_backend", None)
