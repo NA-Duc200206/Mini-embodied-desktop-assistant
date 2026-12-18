@@ -111,11 +111,11 @@ function buildSceneFromPayload(payload) {
     const mat = new THREE.MeshStandardMaterial({ color: rgbaToColor(obj.rgba) });
     let geo;
     if (obj.kind === "mug") {
-      geo = new THREE.CylinderGeometry(0.028, 0.028, 0.07, 20);
+      geo = new THREE.CylinderGeometry(0.018, 0.018, 0.07, 20);
     } else if (obj.kind === "pen") {
       geo = new THREE.CylinderGeometry(0.005, 0.005, 0.12, 12);
     } else if (obj.kind === "sticky_note") {
-      geo = new THREE.BoxGeometry(0.076, 0.076, 0.006);
+      geo = new THREE.BoxGeometry(0.038, 0.038, 0.006);
     } else {
       geo = new THREE.BoxGeometry(0.04, 0.04, 0.04);
     }
