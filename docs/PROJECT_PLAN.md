@@ -92,7 +92,7 @@ robot:
     length_m: 0.115
     width_m: 0.067
     height_m: 0.094
-    mass_kg: 0.35                 # ước lượng, cập nhật theo BOM
+    mass_kg: 0.35                 # ước lượng ban đầu; đã cập nhật lên 0.48 kg trong robot_spec.yaml theo ADR-005
     com_offset_m: [0.0, 0.0, -0.01]   # trọng tâm thấp (pin sát đáy)
   base:
     wheels: 4
@@ -203,50 +203,70 @@ Cung cấp thêm `none.yaml` (tắt hết) và `light.yaml` để chạy ablatio
 
 ## 4. Lộ trình theo giai đoạn
 
-Ký hiệu: `[ ]` = việc cần làm; **DoD** = điều kiện để qua giai đoạn.
+Ký hiệu: `[x]` = đã hoàn tất & kiểm chứng; `[ ]` = việc cần làm / chưa hợp nhất; **DoD** = điều kiện để qua giai đoạn.
+
+### Tổng quan trạng thái hiện tại & Cổng chuyển Sim-to-Real
+
+| Giai đoạn | Trạng thái | Ghi chú thực tế (đối chiếu mã & báo cáo) |
+|---|---|---|
+| 0. Nền móng | **Đạt (PASS)** | Xác nhận tại [`experiments/phase0_report.md`](../experiments/phase0_report.md) (`0.1`–`0.7`). |
+| 1. Mô phỏng MuJoCo | **Đạt (PASS)** | Xác nhận tại [`experiments/phase1_report.md`](../experiments/phase1_report.md) (`1.1`–`1.10`). |
+| 2. Expert & Baseline | **Đạt một phần (PARTIAL)** | Đạt `2.1`, `2.2`, `2.4`, `2.5` trên `dev`; mục `2.3` nằm ở nhánh `feat/classic-vision-beaslines` (PR #20 đóng, chưa merge). Xem [`experiments/phase2_report.md`](../experiments/phase2_report.md). |
+| 3. Huấn luyện sim | **Chưa bắt đầu** | Đã có `dataset_writer.py`, `collect_demos.py` và khung `motion/learned/policy_runner.py`; chưa sinh dataset 1k–10k và chưa train ACT. |
+| 4. Bộ não trợ lý | **Khung tích hợp tối thiểu** | Đã có pipeline kiểm chứng được trên sim (`brain/{audio,vlm,dialog,planner}` + `PolicySkillRunner`); chưa tích hợp model thật (`Silero VAD`, `faster-whisper`, `Piper`/`edge-tts`, VLM GPU/API) và chưa chạy DoD 20 hội thoại. |
+| 5. Reference build phần cứng | **Kế hoạch / Skeleton** | `interface/real_backend.py` mới là stub `NotImplementedError`; `firmware/` mới có `.gitkeep`. |
+| 6. Thu hẹp khoảng cách sim-to-real | **Kế hoạch** | Chờ GĐ3 và GĐ5; chỉ fine-tune dữ liệu thật khi kết quả đo zero-shot trên `test_real` cho thấy cần thiết. |
+| 7. Đóng gói tái hiện | **Kế hoạch** | Chờ hoàn tất GĐ3–6. |
+
+**Cổng chuyển Sim-to-Real (Sim-to-Real Promotion Gate):** Một policy chỉ đủ điều kiện triển khai từ mô phỏng lên robot thật khi vượt qua kiểm tra đo được trong `evaluate_sim_to_real_gate(...)` ([`motion/learned/policy_runner.py`](../motion/learned/policy_runner.py); chi tiết tại [`docs/integration_architecture.md`](./integration_architecture.md)):
+- **Bằng chứng tái hiện được:** có file log JSONL đầy đủ kèm `git_commit` hợp lệ (không phải `"nogit"`), `config_hash` SHA-256, và `scripts/generate_frozen_tests.py --verify` trả về `OK` (không chấp nhận chỉ dựa vào bảng ghi trong báo cáo markdown khi thiếu log tái hiện).
+- **Độ phủ đánh giá tối thiểu:** `>= 100` tập trên mỗi bộ đóng băng `test_seen` và `test_unseen` (đủ `200` kịch bản đóng băng ở GĐ0 càng tốt).
+- **Ngưỡng thành công khi bật nhiễu + độ trễ + phản xạ:** `approach` đạt `>= 80%` trên `test_unseen`, `push_to` đạt `>= 60%` trên `test_unseen`, với `noise_and_latency_enabled = True`, `reflex_enabled = True`, và `tested_max_latency_ms >= spec.latency_ms.max` (`150 ms`).
+- **An toàn & tương thích phản xạ:** `0` lần robot rơi khỏi bàn (`robot_falls == 0`) và tỉ lệ xung đột/dao động với `SafetyReflex` nằm trong ngưỡng (`<= 5%`).
 
 ### Giai đoạn 0 — Nền móng (1 tuần)
 
-- [ ] **0.1** Khởi tạo repo theo cấu trúc mục 2; thiết lập môi trường (Python, MuJoCo, Gymnasium, LeRobot, PyTorch), `pyproject.toml` / lockfile, CI chạy pytest + lint.
-- [ ] **0.2** Hoàn thiện `robot_spec.yaml` (mục 3.1): khối lượng từng khối, trọng tâm, giới hạn khớp, danh sách cảm biến.
-- [ ] **0.3** Lập BOM sơ bộ **kèm kích thước thật** từng linh kiện (4 motor N20, pin LiPo, driver, ESP32-S3, camera, 4 ToF, màn hình 1.5"–2.0", loa, mic, servo cổ/tay). Làm bảng tính **ngân sách thể tích** (≤ ~75% thể tích trong thân ở bản thu nhỏ) và khối lượng. Nếu không đủ chỗ ở scale 1.0, ghi nhận và dùng scale 1.3 cho reference build.
-- [ ] **0.4** Viết `RobotInterface` (mục 3.2) và tài liệu `docs/robot_interface.md`; định nghĩa schema quan sát/hành động và định dạng dataset LeRobot dùng chung cho sim và thật.
-- [ ] **0.5** Chọn giao thức PC ↔ MCU: UDP/WebSocket cho quan sát/ảnh, TCP/WebSocket cho lệnh; định nghĩa gói action chunk và cơ chế timeout.
-- [ ] **0.6** Viết định nghĩa task, metric, bộ tình huống kiểm thử (mục 3.3) vào `configs/tasks/`; đóng băng seed của `test_seen` và `test_unseen`.
-- [ ] **0.7** Chọn camera (OV2640 qua ESP32-S3 hay Pi Camera) và ghi quyết định vào `docs/decisions.md`. Gợi ý: OV2640 ảnh yếu (~640×480, 15–25 fps qua MJPEG); nếu muốn ảnh tốt hơn thì cân nhắc phương án tính toán khác và chấp nhận thân lớn hơn.
+- [x] **0.1** Khởi tạo repo theo cấu trúc mục 2; thiết lập môi trường (Python, MuJoCo, Gymnasium, LeRobot, PyTorch), `pyproject.toml` / lockfile, CI chạy pytest + lint.
+- [x] **0.2** Hoàn thiện `robot_spec.yaml` (mục 3.1): khối lượng từng khối, trọng tâm, giới hạn khớp, danh sách cảm biến.
+- [x] **0.3** Lập BOM sơ bộ **kèm kích thước thật** từng linh kiện (4 motor N20, pin LiPo, driver, ESP32-S3, camera, 4 ToF, màn hình 1.5"–2.0", loa, mic, servo cổ/tay). Làm bảng tính **ngân sách thể tích** (≤ ~75% thể tích trong thân ở bản thu nhỏ) và khối lượng. Nếu không đủ chỗ ở scale 1.0, ghi nhận và dùng scale 1.3 cho reference build.
+- [x] **0.4** Viết `RobotInterface` (mục 3.2) và tài liệu `docs/robot_interface.md`; định nghĩa schema quan sát/hành động và định dạng dataset LeRobot dùng chung cho sim và thật.
+- [x] **0.5** Chọn giao thức PC ↔ MCU: UDP/WebSocket cho quan sát/ảnh, TCP/WebSocket cho lệnh; định nghĩa gói action chunk và cơ chế timeout.
+- [x] **0.6** Viết định nghĩa task, metric, bộ tình huống kiểm thử (mục 3.3) vào `configs/tasks/`; đóng băng seed của `test_seen` và `test_unseen`.
+- [x] **0.7** Chọn camera (OV2640 qua ESP32-S3 hay Pi Camera) và ghi quyết định vào `docs/decisions.md`. Gợi ý: OV2640 ảnh yếu (~640×480, 15–25 fps qua MJPEG); nếu muốn ảnh tốt hơn thì cân nhắc phương án tính toán khác và chấp nhận thân lớn hơn.
 
-**DoD:** có `robot_spec.yaml`, BOM + bảng thể tích, sơ đồ khối, `RobotInterface` được review, task/metric/test set được đóng băng, CI xanh.
+**DoD:** có `robot_spec.yaml`, BOM + bảng thể tích, sơ đồ khối, `RobotInterface` được review, task/metric/test set được đóng băng, CI xanh. *(Đã xác nhận ĐẠT tại [`experiments/phase0_report.md`](../experiments/phase0_report.md).)*
 
 ---
 
 ### Giai đoạn 1 — Môi trường mô phỏng (2 tuần)
 
-- [ ] **1.1** Script sinh MJCF từ `robot_spec.yaml` (thân, 4 bánh có ma sát, cổ 2 DOF, tay mini 2 DOF, camera đầu gắn theo khớp cổ, 4 rangefinder hướng xuống).
-- [ ] **1.2** Scene bàn có mép thật, kích thước bàn tham số hóa; đồ vật (bút, cốc, khối nhỏ, giấy note) với khối lượng/ma sát tham số hóa.
-- [ ] **1.3** `SimRobotBackend` tuân thủ `RobotInterface`; hỗ trợ chunk thực thi theo `mcu_loop_hz` (mô phỏng MCU nội suy cục bộ).
-- [ ] **1.4** Mô hình động cơ/servo (giới hạn tốc độ, mô-men, backlash), mô hình độ trễ (hàng đợi trễ ngẫu nhiên), mô hình nhiễu cảm biến (ToF, camera). Mỗi cái bật/tắt được bằng config.
-- [ ] **1.5** Bộ nạp randomization từ YAML (mục 3.4), áp dụng khi `reset()`.
-- [ ] **1.6** Gymnasium env cho từng task (`ApproachEnv`, `PushToEnv`) có reward/metric/điều kiện kết thúc theo mục 3.3; hỗ trợ vector hóa nhiều môi trường song song.
-- [ ] **1.7** Lớp phản xạ (Python) tích hợp sẵn trong backend: khóa lệnh tiến khi ToF dưới ngưỡng, giới hạn tốc độ/góc servo, dừng khi timeout.
-- [ ] **1.8** Kết nối `studio/` hiển thị: ảnh camera đầu, khuôn mặt ảo, trạng thái cảm biến, trạng thái phản xạ.
-- [ ] **1.9** Kiểm thử vật lý: chống lật khi tăng/giảm tốc và khi tay chuyển động; tầm nhìn camera thấy được mép bàn và đồ vật gần; **xuất bảng mô-men khớp yêu cầu** để chọn servo thật.
-- [ ] **1.10** Đo throughput: số bước/giây không render và có render.
+- [x] **1.1** Script sinh MJCF từ `robot_spec.yaml` (thân, 4 bánh có ma sát, cổ 2 DOF, tay mini 2 DOF, camera đầu gắn theo khớp cổ, 4 rangefinder hướng xuống).
+- [x] **1.2** Scene bàn có mép thật, kích thước bàn tham số hóa; đồ vật (bút, cốc, khối nhỏ, giấy note) với khối lượng/ma sát tham số hóa.
+- [x] **1.3** `SimRobotBackend` tuân thủ `RobotInterface`; hỗ trợ chunk thực thi theo `mcu_loop_hz` (mô phỏng MCU nội suy cục bộ).
+- [x] **1.4** Mô hình động cơ/servo (giới hạn tốc độ, mô-men, backlash), mô hình độ trễ (hàng đợi trễ ngẫu nhiên), mô hình nhiễu cảm biến (ToF, camera). Mỗi cái bật/tắt được bằng config.
+- [x] **1.5** Bộ nạp randomization từ YAML (mục 3.4), áp dụng khi `reset()`.
+- [x] **1.6** Gymnasium env cho từng task (`ApproachEnv`, `PushToEnv`) có reward/metric/điều kiện kết thúc theo mục 3.3; hỗ trợ vector hóa nhiều môi trường song song.
+- [x] **1.7** Lớp phản xạ (Python) tích hợp sẵn trong backend: khóa lệnh tiến khi ToF dưới ngưỡng, giới hạn tốc độ/góc servo, dừng khi timeout.
+- [x] **1.8** Kết nối `studio/` hiển thị: ảnh camera đầu, khuôn mặt ảo, trạng thái cảm biến, trạng thái phản xạ.
+- [x] **1.9** Kiểm thử vật lý: chống lật khi tăng/giảm tốc và khi tay chuyển động; tầm nhìn camera thấy được mép bàn và đồ vật gần; **xuất bảng mô-men khớp yêu cầu** để chọn servo thật.
+- [x] **1.10** Đo throughput: số bước/giây không render và có render.
 
 **DoD:**
 - Robot chạy 5 phút trên bàn không rơi, không lật; phản xạ mép bàn hoạt động 100% trong 50 lần thử ngẫu nhiên.
 - Mô phỏng không render ≥ 30 Hz mỗi môi trường (và có chạy song song nhiều môi trường); có render ≥ 30 Hz cho một môi trường.
 - Reset ngẫu nhiên ổn định (1000 reset liên tiếp không lỗi).
 - Có bảng mô-men khớp.
+*(Đã xác nhận ĐẠT tại [`experiments/phase1_report.md`](../experiments/phase1_report.md).)*
 
 ---
 
 ### Giai đoạn 2 — Expert tự động và baseline cổ điển (2 tuần)
 
-- [ ] **2.1** Expert `approach` dùng trạng thái đặc quyền (điều khiển hướng + khoảng cách, tránh mép).
-- [ ] **2.2** Expert `push_to`: tính điểm tiếp cận phía sau vật theo hướng vùng đích, đẩy theo đường thẳng có hiệu chỉnh, tránh đẩy vật ra khỏi mép. Bắt đầu với vật nhẹ, đơn giản.
-- [ ] **2.3** Baseline cổ điển dựa trên ảnh: detector (YOLO-World/OWL-ViT hoặc phân vùng màu ở sim) + visual servoing cho `approach`; PID pan/tilt cho `look_at`. Đây là **baseline công bằng** để so sánh với policy học được.
-- [ ] **2.4** Pipeline thu demo: chạy expert dưới randomization, ghi theo định dạng LeRobot (ảnh + trạng thái + hành động + metadata). Mỗi demo lưu cờ thành công; chỉ giữ demo thành công cho huấn luyện.
-- [ ] **2.5** Đánh giá expert và baseline trên `test_seen` và `test_unseen`; lưu bảng kết quả vào `experiments/`.
+- [x] **2.1** Expert `approach` dùng trạng thái đặc quyền (điều khiển hướng + khoảng cách, tránh mép).
+- [x] **2.2** Expert `push_to`: tính điểm tiếp cận phía sau vật theo hướng vùng đích, đẩy theo đường thẳng có hiệu chỉnh, tránh đẩy vật ra khỏi mép. Bắt đầu với vật nhẹ, đơn giản.
+- [ ] **2.3** Baseline cổ điển dựa trên ảnh: detector (YOLO-World/OWL-ViT hoặc phân vùng màu ở sim) + visual servoing cho `approach`; PID pan/tilt cho `look_at`. Đây là **baseline công bằng** để so sánh với policy học được. *(Đã cài đặt ở nhánh `feat/classic-vision-beaslines`, PR #20 đóng chưa merge vào `dev`.)*
+- [x] **2.4** Pipeline thu demo: chạy expert dưới randomization, ghi theo định dạng LeRobot (ảnh + trạng thái + hành động + metadata). Mỗi demo lưu cờ thành công; chỉ giữ demo thành công cho huấn luyện.
+- [x] **2.5** Đánh giá expert và baseline trên `test_seen` và `test_unseen`; lưu bảng kết quả vào `experiments/`. *(Đã chạy đủ cho expert trên `dev`; baseline cổ điển chờ merge PR #20.)*
 
 **DoD:** expert ≥ 95% thành công trên cả hai task; baseline cổ điển có số liệu đầy đủ; pipeline sinh được ≥ 1000 demo/ngày trên máy phát triển (ghi lại thông số máy).
 
@@ -267,6 +287,8 @@ Ký hiệu: `[ ]` = việc cần làm; **DoD** = điều kiện để qua giai �
 ---
 
 ### Giai đoạn 4 — Bộ não trợ lý (3 tuần, **song song** với Giai đoạn 2–3)
+
+> **Trạng thái hiện tại:** Đã hoàn thiện khung tích hợp end-to-end tối thiểu có thể kiểm chứng trên sim (`brain/audio`, `brain/vlm`, `brain/dialog`, `brain/planner` + `motion/learned/policy_runner.py`, xem [`docs/integration_architecture.md`](./integration_architecture.md)). Phần tích hợp model thật (`Silero VAD`, `faster-whisper`, `Piper`/`edge-tts`, VLM GPU/API) và đánh giá DoD 20 hội thoại (< 2.5 s) vẫn ở trạng thái `[ ]`.
 
 - [ ] **4.1** Pipeline âm thanh: Silero VAD → faster-whisper (tiếng Việt/Anh) → TTS (edge-tts hoặc Piper offline). Đo WER trên bộ mẫu riêng (≥ 30 câu mỗi ngôn ngữ).
 - [ ] **4.2** VLM: chọn model chạy trên GPU PC hoặc qua API; prompt hệ thống ép JSON `{speech, emotion, skill, target}`; schema validation + retry khi lỗi; liệt kê kỹ năng và mục tiêu hợp lệ trong prompt.

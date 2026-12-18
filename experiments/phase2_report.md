@@ -4,7 +4,7 @@
 
 ## 1. Việc đã làm (đối chiếu checklist GĐ2)
 
-- [x] **2.1 Expert `approach` dùng trạng thái đặc quyền:** Triển khai `ApproachExpert` (`motion/expert/approach_expert.py`) điều khiển hướng và khoảng cách tới mục tiêu bằng trạng thái đặc quyền, tích hợp lùi/né mép bàn tương thích `SafetyReflex` và khóa góc cổ `target_neck_tilt_deg = 25°`.
+- [x] **2.1 Expert `approach` dùng trạng thái đặc quyền:** Triển khai `ApproachExpert` (`motion/expert/approach_expert.py`) điều khiển hướng và khoảng cách tới mục tiêu bằng trạng thái đặc quyền, tích hợp lùi/né mép bàn tương thích `SafetyReflex` và khóa góc cổ `target_neck_tilt_deg = 18°` (`PushToExpert` dùng `25°`).
 - [x] **2.2 Expert `push_to` dùng trạng thái đặc quyền:** Triển khai `PushToExpert` (`motion/expert/push_to_expert.py`) theo máy trạng thái 4 pha (`move_to_staging` → `align_behind` → `push` → `recover`) đi vòng tránh đẩy ngược, tự xoay hướng gạt khi vật gần mép bàn, kết hợp thanh đẩy thấp `front_pusher_geom` trong `sim/mjcf/builder.py` và ma sát lăn `condim="6"` (`0.015`) cho `pen` trong `sim/scenes/desk.py`.
 - [ ] **2.3 Baseline cổ điển dựa trên ảnh:** Đã cài đặt ở nhánh PR #20 (`feat/classic-vision-beaslines`: `ColorBlobDetector`, `LookAtPIDController`, `VisualServoingApproach`), nhưng PR #20 hiện ở trạng thái `CLOSED` / chưa merge vào `dev` (`be408a0`), nên chưa hợp nhất trên nhánh chính để đánh giá chính thức.
 - [x] **2.4 Pipeline thu demo định dạng LeRobot:** Triển khai `LeRobotEpisodeWriter` & `DatasetReader` (`motion/learned/dataset_writer.py`) thuần NumPy/JSONL theo contract `build_lerobot_features(spec)` (không phụ thuộc `torch`/`lerobot` trên laptop, chặn hoàn toàn dữ liệu `privileged`, chỉ lưu tập `success=True`) và CLI đa tiến trình `scripts/collect_demos.py` ghi log toàn bộ lượt thử qua `EpisodeLogger`.
@@ -13,6 +13,8 @@
 ## 2. Kết quả đo (so với DoD GĐ2)
 
 Số liệu đo trực tiếp trên commit `be408a0` (`scripts/evaluate_phase2.py --splits test_seen test_unseen --randomization none` và `scripts/collect_demos.py --num-demos 30 --randomization full --workers 4 --benchmark-rate`, chi tiết tại [`experiments/phase2_eval_summary.md`](./phase2_eval_summary.md)):
+
+> **Lưu ý về tính tái hiện:** Bảng dưới ghi nhận kết quả chạy trên commit `be408a0` (`dev`). Các file log thô `experiments/eval_logs/*.jsonl` không được track trong Git, nên để kiểm chứng độc lập cần chạy lại `uv run --no-sync python scripts/evaluate_phase2.py --splits test_seen test_unseen --randomization none`.
 
 | Hạng mục DoD | Yêu cầu | Kết quả đo thực tế | Trạng thái |
 |---|---|---|---|
