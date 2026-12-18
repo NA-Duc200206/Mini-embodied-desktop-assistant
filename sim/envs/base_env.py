@@ -45,8 +45,12 @@ _TEXTURE_RGBA: dict[str, tuple[float, float, float, float]] = {
     "default": (0.76, 0.60, 0.42, 1.0),
     "wood_oak": (0.76, 0.60, 0.42, 1.0),
     "matte_white": (0.90, 0.90, 0.89, 1.0),
-    "dark_walnut": (0.36, 0.25, 0.17, 1.0),
+    "desk_gray": (0.48, 0.50, 0.53, 1.0),
     "gray_slate": (0.48, 0.50, 0.53, 1.0),
+    "dark_walnut": (0.36, 0.25, 0.17, 1.0),
+    "wood_walnut_dark": (0.36, 0.25, 0.17, 1.0),
+    "slate_blue": (0.32, 0.40, 0.52, 1.0),
+    "patterned_grid": (0.64, 0.66, 0.69, 1.0),
 }
 
 
@@ -76,8 +80,13 @@ def _resolve_randomization(
 ) -> RandomizationConfig:
     if isinstance(randomization, RandomizationConfig):
         return randomization
-    if isinstance(randomization, str) and randomization in ("none", "light", "full"):
-        return load_randomization_config(_RAND_DIR / f"{randomization}.yaml")
+    if isinstance(randomization, str):
+        direct = _RAND_DIR / f"{randomization}.yaml"
+        if direct.exists():
+            return load_randomization_config(direct)
+        ablation = _RAND_DIR / "ablations" / f"{randomization}.yaml"
+        if ablation.exists():
+            return load_randomization_config(ablation)
     return load_randomization_config(randomization)
 
 
@@ -269,6 +278,7 @@ class BaseDeskEnv(gym.Env):
             goal_zone=goal_zone,
             robot_start_xy=robot_xy,
             robot_start_yaw_deg=robot_yaw,
+            preserve_appearance=(scenario is not None),
         )
         priv = self._backend.get_privileged_state()
         self._on_episode_reset(priv)
