@@ -45,7 +45,34 @@ from sim.scenes.desk import (
     TableObjectSpec,
     build_desk_scene_mjcf,
     parse_tof_readings,
+    sample_object_rgba,
+    sample_table_rgba,
 )
+
+
+def _kelvin_to_raw_rgb(temp_k: float) -> np.ndarray:
+    """Approximate blackbody RGB in [0, 1] using Tanner Helland's algorithm."""
+    t = float(np.clip(temp_k, 1000.0, 40000.0)) / 100.0
+    if t <= 66.0:
+        r = 255.0
+        g = 99.4708025861 * math.log(t) - 161.1195681661
+        b = 0.0 if t <= 19.0 else 138.5177312231 * math.log(t - 10.0) - 305.0447927307
+    else:
+        r = 329.698727446 * ((t - 60.0) ** -0.1332047592)
+        g = 288.1221695283 * ((t - 60.0) ** -0.0755148492)
+        b = 255.0
+    return np.clip(np.array([r, g, b], dtype=np.float64) / 255.0, 1e-3, 1.0)
+
+
+def kelvin_to_rgb_tint(temp_k: float) -> np.ndarray:
+    """Convert color temperature in Kelvin to a luminance-normalized RGB tint relative to 5500 K."""
+    raw = _kelvin_to_raw_rgb(temp_k)
+    ref = _kelvin_to_raw_rgb(5500.0)
+    tint = raw / ref
+    luma = 0.299 * float(tint[0]) + 0.587 * float(tint[1]) + 0.114 * float(tint[2])
+    if luma > 0.0:
+        tint = tint / luma
+    return tint
 
 
 def _default_none_randomization_config() -> RandomizationConfig:
@@ -150,6 +177,7 @@ class SimRobotBackend(RobotInterface):
             robot_start_xy=(-0.18, 0.0),
             robot_start_yaw_deg=0.0,
             render=False,
+            preserve_appearance=False,
         )
 
     def _close_renderer(self) -> None:
@@ -189,6 +217,7 @@ class SimRobotBackend(RobotInterface):
         robot_start_xy: tuple[float, float],
         robot_start_yaw_deg: float,
         render: bool,
+        preserve_appearance: bool = False,
     ) -> None:
         self._close_renderer()
         self._rng = np.random.default_rng(seed)
@@ -230,6 +259,20 @@ class SimRobotBackend(RobotInterface):
                     )
                     for obj in objects
                 ]
+            if not preserve_appearance:
+                if dr.table_texture_pool != "default":
+                    eff_desk = replace(
+                        eff_desk,
+                        rgba=sample_table_rgba(dr.table_texture_pool, eff_desk.rgba, self._rng),
+                    )
+                if dr.objects_texture_pool != "default":
+                    eff_objects = [
+                        replace(
+                            obj,
+                            rgba=sample_object_rgba(dr.objects_texture_pool, obj.rgba, self._rng),
+                        )
+                        for obj in eff_objects
+                    ]
 
         xml = build_desk_scene_mjcf(
             eff_spec,
@@ -240,14 +283,19 @@ class SimRobotBackend(RobotInterface):
             robot_start_yaw_deg=robot_start_yaw_deg,
         )
         model = mujoco.MjModel.from_xml_string(xml)
-        if self._enable_models and dr.preset != "none" and model.nlight > 0:
-            model.light_diffuse[0] = np.clip(
-                model.light_diffuse[0] * dr.light_intensity, 0.1, 2.0
-            )
-            jitter_rad = math.radians(dr.light_dir_jitter_deg)
-            c, s = math.cos(jitter_rad), math.sin(jitter_rad)
-            dx, dy, dz = model.light_dir[0]
-            model.light_dir[0] = np.array([c * dx - s * dy, s * dx + c * dy, dz], dtype=np.float64)
+        if self._enable_models and model.nlight > 0:
+            if dr.light_intensity != 1.0 or dr.light_color_temp_k != 5500.0:
+                tint = kelvin_to_rgb_tint(dr.light_color_temp_k)
+                model.light_diffuse[0] = np.clip(
+                    model.light_diffuse[0] * dr.light_intensity * tint, 0.1, 2.0
+                )
+            if dr.light_dir_jitter_deg != 0.0:
+                jitter_rad = math.radians(dr.light_dir_jitter_deg)
+                c, s = math.cos(jitter_rad), math.sin(jitter_rad)
+                dx, dy, dz = model.light_dir[0]
+                model.light_dir[0] = np.array(
+                    [c * dx - s * dy, s * dx + c * dy, dz], dtype=np.float64
+                )
 
         data = mujoco.MjData(model)
         mujoco.mj_forward(model, data)
@@ -447,6 +495,7 @@ class SimRobotBackend(RobotInterface):
         goal_zone: GoalZoneSpec | None = None,
         robot_start_xy: tuple[float, float] = (-0.18, 0.0),
         robot_start_yaw_deg: float = 0.0,
+        preserve_appearance: bool = False,
     ) -> Observation:
         self._setup_scene(
             seed=seed,
@@ -456,6 +505,7 @@ class SimRobotBackend(RobotInterface):
             robot_start_xy=robot_start_xy,
             robot_start_yaw_deg=robot_start_yaw_deg,
             render=self._render_camera,
+            preserve_appearance=preserve_appearance,
         )
         return self.get_observation()
 

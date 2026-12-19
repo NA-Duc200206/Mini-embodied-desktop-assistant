@@ -18,6 +18,77 @@ ObjectKind = Literal["block", "mug", "pen", "sticky_note"]
 _SUPPORTED_KINDS: frozenset[str] = frozenset({"block", "mug", "pen", "sticky_note"})
 _MIN_INERTIA = 1e-7
 
+TABLE_RGBA_LIGHT_POOL: tuple[tuple[float, float, float, float], ...] = (
+    (0.76, 0.60, 0.42, 1.0),  # oak
+    (0.80, 0.66, 0.48, 1.0),  # warm oak
+    (0.68, 0.70, 0.72, 1.0),  # light gray
+    (0.89, 0.89, 0.87, 1.0),  # matte off-white
+)
+
+TABLE_RGBA_RANDOM_POOL: tuple[tuple[float, float, float, float], ...] = (
+    (0.76, 0.60, 0.42, 1.0),  # wood oak
+    (0.36, 0.25, 0.17, 1.0),  # dark walnut
+    (0.90, 0.90, 0.89, 1.0),  # matte white
+    (0.55, 0.56, 0.58, 1.0),  # desk gray
+    (0.32, 0.40, 0.52, 1.0),  # slate blue
+    (0.78, 0.72, 0.60, 1.0),  # warm beige
+    (0.42, 0.48, 0.36, 1.0),  # olive mat
+    (0.24, 0.25, 0.27, 1.0),  # charcoal
+)
+
+OBJECT_RGBA_RANDOM_POOL: tuple[tuple[float, float, float, float], ...] = (
+    (0.85, 0.18, 0.18, 1.0),  # red
+    (0.15, 0.35, 0.88, 1.0),  # blue
+    (0.16, 0.65, 0.28, 1.0),  # green
+    (0.93, 0.83, 0.20, 1.0),  # yellow
+    (0.92, 0.48, 0.12, 1.0),  # orange
+    (0.58, 0.24, 0.78, 1.0),  # purple
+    (0.14, 0.72, 0.76, 1.0),  # cyan
+    (0.26, 0.28, 0.31, 1.0),  # charcoal/silver
+)
+
+
+def sample_table_rgba(
+    pool_name: str,
+    base_rgba: tuple[float, float, float, float],
+    rng: np.random.Generator,
+) -> tuple[float, float, float, float]:
+    """Sample a randomized table RGBA color from the named pool."""
+    if pool_name == "default":
+        return base_rgba
+    if pool_name == "light_pool":
+        base = TABLE_RGBA_LIGHT_POOL[int(rng.integers(0, len(TABLE_RGBA_LIGHT_POOL)))]
+        jitter = rng.uniform(-0.03, 0.03, size=3)
+    elif pool_name == "random_pool":
+        base = TABLE_RGBA_RANDOM_POOL[int(rng.integers(0, len(TABLE_RGBA_RANDOM_POOL)))]
+        jitter = rng.uniform(-0.05, 0.05, size=3)
+    else:
+        raise ValueError(f"Unknown table texture pool '{pool_name}'")
+
+    rgb = np.clip(np.asarray(base[:3], dtype=np.float64) + jitter, 0.05, 0.98)
+    return (float(rgb[0]), float(rgb[1]), float(rgb[2]), float(base_rgba[3]))
+
+
+def sample_object_rgba(
+    pool_name: str,
+    base_rgba: tuple[float, float, float, float],
+    rng: np.random.Generator,
+) -> tuple[float, float, float, float]:
+    """Sample a randomized object RGBA color from the named pool."""
+    if pool_name == "default":
+        return base_rgba
+    if pool_name == "light_pool":
+        jitter = rng.uniform(-0.08, 0.08, size=3)
+        rgb = np.clip(np.asarray(base_rgba[:3], dtype=np.float64) + jitter, 0.05, 0.98)
+    elif pool_name == "random_pool":
+        base = OBJECT_RGBA_RANDOM_POOL[int(rng.integers(0, len(OBJECT_RGBA_RANDOM_POOL)))]
+        jitter = rng.uniform(-0.08, 0.08, size=3)
+        rgb = np.clip(np.asarray(base[:3], dtype=np.float64) + jitter, 0.08, 0.96)
+    else:
+        raise ValueError(f"Unknown object texture pool '{pool_name}'")
+
+    return (float(rgb[0]), float(rgb[1]), float(rgb[2]), float(base_rgba[3]))
+
 
 @dataclass(frozen=True)
 class DeskConfig:
