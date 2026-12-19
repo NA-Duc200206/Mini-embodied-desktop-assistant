@@ -1,0 +1,23 @@
+# configs/train/diffusion_fallback.yaml — Diffusion Policy fallback config (if ACT misses DoD)
+policy_type: diffusion
+task: approach
+seed: 42
+image_size: 224
+chunk_len: 10
+n_action_steps: 8
+horizon: 16
+use_proprio: true
+vision_backbone: resnet18
+batch_size: 32
+steps: 80000
+lr: 1.0e-4
+lr_backbone: 1.0e-4
+weight_decay: 1.0e-6
+kl_weight: null
+n_obs_steps: 2
+num_workers: 2
+amp: true
+grad_clip_norm: 10.0
+save_every_steps: 5000
+log_every_steps: 100
+max_episodes: null
