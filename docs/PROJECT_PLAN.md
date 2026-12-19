@@ -211,7 +211,7 @@ Ký hiệu: `[x]` = đã hoàn tất & kiểm chứng; `[ ]` = việc cần làm
 |---|---|---|
 | 0. Nền móng | **Đạt (PASS)** | Xác nhận tại [`experiments/phase0_report.md`](../experiments/phase0_report.md) (`0.1`–`0.7`). |
 | 1. Mô phỏng MuJoCo | **Đạt (PASS)** | Xác nhận tại [`experiments/phase1_report.md`](../experiments/phase1_report.md) (`1.1`–`1.10`). |
-| 2. Expert & Baseline | **Đạt một phần (PARTIAL)** | Đạt `2.1`, `2.2`, `2.4`, `2.5` trên `dev`; mục `2.3` nằm ở nhánh `feat/classic-vision-beaslines` (PR #20 đóng, chưa merge). Xem [`experiments/phase2_report.md`](../experiments/phase2_report.md). |
+| 2. Expert & Baseline | **Đạt (PASS)** | Experts, pipeline thu demo, và hai baseline cổ điển đã được đánh giá đủ 100 episode trên mỗi frozen split. Xem [`experiments/phase2_report.md`](../experiments/phase2_report.md). |
 | 3. Huấn luyện sim | **Chưa bắt đầu** | Đã có `dataset_writer.py`, `collect_demos.py` và khung `motion/learned/policy_runner.py`; chưa sinh dataset 1k–10k và chưa train ACT. |
 | 4. Bộ não trợ lý | **Khung tích hợp tối thiểu** | Đã có pipeline kiểm chứng được trên sim (`brain/{audio,vlm,dialog,planner}` + `PolicySkillRunner`); chưa tích hợp model thật (`Silero VAD`, `faster-whisper`, `Piper`/`edge-tts`, VLM GPU/API) và chưa chạy DoD 20 hội thoại. |
 | 5. Reference build phần cứng | **Kế hoạch / Skeleton** | `interface/real_backend.py` mới là stub `NotImplementedError`; `firmware/` mới có `.gitkeep`. |
@@ -264,9 +264,9 @@ Ký hiệu: `[x]` = đã hoàn tất & kiểm chứng; `[ ]` = việc cần làm
 
 - [x] **2.1** Expert `approach` dùng trạng thái đặc quyền (điều khiển hướng + khoảng cách, tránh mép).
 - [x] **2.2** Expert `push_to`: tính điểm tiếp cận phía sau vật theo hướng vùng đích, đẩy theo đường thẳng có hiệu chỉnh, tránh đẩy vật ra khỏi mép. Bắt đầu với vật nhẹ, đơn giản.
-- [ ] **2.3** Baseline cổ điển dựa trên ảnh: detector (YOLO-World/OWL-ViT hoặc phân vùng màu ở sim) + visual servoing cho `approach`; PID pan/tilt cho `look_at`. Đây là **baseline công bằng** để so sánh với policy học được. *(Đã cài đặt ở nhánh `feat/classic-vision-beaslines`, PR #20 đóng chưa merge vào `dev`.)*
+- [x] **2.3** Baseline cổ điển dựa trên ảnh: `ColorBlobDetector` + visual servoing cho `approach`; PID pan/tilt cho `look_at`. Đánh giá trên frozen splits tại [`experiments/phase2_eval_summary.md`](../experiments/phase2_eval_summary.md).
 - [x] **2.4** Pipeline thu demo: chạy expert dưới randomization, ghi theo định dạng LeRobot (ảnh + trạng thái + hành động + metadata). Mỗi demo lưu cờ thành công; chỉ giữ demo thành công cho huấn luyện.
-- [x] **2.5** Đánh giá expert và baseline trên `test_seen` và `test_unseen`; lưu bảng kết quả vào `experiments/`. *(Đã chạy đủ cho expert trên `dev`; baseline cổ điển chờ merge PR #20.)*
+- [x] **2.5** Đánh giá expert và baseline trên `test_seen` và `test_unseen`; lưu bảng kết quả và JSONL trong `experiments/`.
 
 **DoD:** expert ≥ 95% thành công trên cả hai task; baseline cổ điển có số liệu đầy đủ; pipeline sinh được ≥ 1000 demo/ngày trên máy phát triển (ghi lại thông số máy).
 
