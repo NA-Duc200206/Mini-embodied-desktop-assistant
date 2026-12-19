@@ -1,5 +1,6 @@
 """Learned policy dataset, runner, and Sim-to-Real gate utilities."""
 
+from motion.learned.act_adapter import ACTPolicyAdapter
 from motion.learned.dataset_writer import DatasetReader, LeRobotEpisodeWriter
 from motion.learned.policy_runner import (
     CallablePolicyAdapter,
@@ -14,6 +15,7 @@ from motion.learned.policy_runner import (
 )
 
 __all__ = [
+    "ACTPolicyAdapter",
     "CallablePolicyAdapter",
     "DatasetReader",
     "GateCheckResult",
