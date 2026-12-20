@@ -15,6 +15,7 @@ build/
 .superpowers/
 
 # Large experiment artifacts & checkpoints (tracked via metadata/reports)
+data/
 experiments/runs/
 *.mp4
 *.pt
