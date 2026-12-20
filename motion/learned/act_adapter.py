@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import importlib
+import inspect
 import json
 import math
 import time
@@ -67,10 +68,24 @@ def _load_inference_stack(policy_type: Literal["act", "diffusion"]) -> dict[str,
         )
         processor_cls = getattr(proc_mod, "PolicyProcessorPipeline", None)
 
+    make_pre_post: Any | None = None
+    for mod_name in (
+        "lerobot.policies.factory",
+        "lerobot.policies",
+        "lerobot.common.policies.factory",
+    ):
+        with contextlib.suppress(ModuleNotFoundError, ImportError, AttributeError):
+            factory_mod = importlib.import_module(mod_name)
+            candidate = getattr(factory_mod, "make_pre_post_processors", None)
+            if callable(candidate):
+                make_pre_post = candidate
+                break
+
     return {
         "torch": torch_mod,
         "PolicyClass": policy_cls,
         "PolicyProcessorPipeline": processor_cls,
+        "make_pre_post_processors": make_pre_post,
     }
 
 
@@ -231,16 +246,36 @@ class ACTPolicyAdapter:
         policy.eval()
 
         processor_cls = stack["PolicyProcessorPipeline"]
+        make_pre_post = stack.get("make_pre_post_processors")
         preprocessor = None
         postprocessor = None
         base_dir = model_dir.parent if model_dir.name == "pretrained_model" else model_dir
-        if processor_cls is not None and hasattr(processor_cls, "from_pretrained"):
+        if make_pre_post is not None and (model_dir / "policy_preprocessor.json").exists():
+            with contextlib.suppress(Exception):
+                sig = inspect.signature(make_pre_post)
+                pp_kwargs: dict[str, Any] = {}
+                if "policy_cfg" in sig.parameters:
+                    pp_kwargs["policy_cfg"] = policy.config
+                elif "config" in sig.parameters:
+                    pp_kwargs["config"] = policy.config
+                if "pretrained_path" in sig.parameters:
+                    pp_kwargs["pretrained_path"] = model_dir
+                if "preprocessor_overrides" in sig.parameters:
+                    pp_kwargs["preprocessor_overrides"] = {
+                        "device_processor": {"device": device}
+                    }
+                preprocessor, postprocessor = make_pre_post(**pp_kwargs)
+        if (
+            (preprocessor is None or postprocessor is None)
+            and processor_cls is not None
+            and hasattr(processor_cls, "from_pretrained")
+        ):
             prep_dir = base_dir / "preprocessor"
             post_dir = base_dir / "postprocessor"
-            if prep_dir.exists():
+            if prep_dir.exists() and preprocessor is None:
                 with contextlib.suppress(Exception):
                     preprocessor = processor_cls.from_pretrained(prep_dir)
-            if post_dir.exists():
+            if post_dir.exists() and postprocessor is None:
                 with contextlib.suppress(Exception):
                     postprocessor = processor_cls.from_pretrained(post_dir)
 

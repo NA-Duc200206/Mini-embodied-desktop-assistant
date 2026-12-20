@@ -144,6 +144,20 @@ def _import_first_available(candidates: tuple[str, ...]) -> Any:
     ) from last_error
 
 
+def _import_attr_first_available(candidates: tuple[tuple[str, str], ...]) -> Any:
+    last_error: Exception | None = None
+    for mod_name, attr_name in candidates:
+        try:
+            mod = importlib.import_module(mod_name)
+        except (ModuleNotFoundError, ImportError) as exc:
+            last_error = exc
+            continue
+        if hasattr(mod, attr_name):
+            return getattr(mod, attr_name)
+        last_error = AttributeError(f"Module '{mod_name}' has no attribute '{attr_name}'")
+    raise ImportError(f"None of {candidates} could be resolved") from last_error
+
+
 def _load_training_stack(policy_type: Literal["act", "diffusion"]) -> dict[str, Any]:
     """Lazily load PyTorch and LeRobot training classes without top-level GPU imports."""
     try:
@@ -155,10 +169,11 @@ def _load_training_stack(policy_type: Literal["act", "diffusion"]) -> dict[str, 
                 "lerobot.common.datasets.lerobot_dataset",
             )
         )
-        utils_mod = _import_first_available(
+        dataset_to_policy_features = _import_attr_first_available(
             (
-                "lerobot.datasets.utils",
-                "lerobot.common.datasets.utils",
+                ("lerobot.utils.feature_utils", "dataset_to_policy_features"),
+                ("lerobot.datasets.utils", "dataset_to_policy_features"),
+                ("lerobot.common.datasets.utils", "dataset_to_policy_features"),
             )
         )
         if policy_type == "act":
@@ -199,10 +214,13 @@ def _load_training_stack(policy_type: Literal["act", "diffusion"]) -> dict[str, 
 
     make_pre_post: Any | None = None
     with contextlib.suppress(ModuleNotFoundError, ImportError, AttributeError):
-        factory_mod = _import_first_available(
-            ("lerobot.policies.factory", "lerobot.common.policies.factory")
+        make_pre_post = _import_attr_first_available(
+            (
+                ("lerobot.policies.factory", "make_pre_post_processors"),
+                ("lerobot.policies", "make_pre_post_processors"),
+                ("lerobot.common.policies.factory", "make_pre_post_processors"),
+            )
         )
-        make_pre_post = getattr(factory_mod, "make_pre_post_processors", None)
 
     return {
         "torch": torch_mod,
@@ -210,7 +228,7 @@ def _load_training_stack(policy_type: Literal["act", "diffusion"]) -> dict[str, 
         "lerobot_version": str(getattr(lerobot_pkg, "__version__", "unknown")),
         "LeRobotDataset": ds_mod.LeRobotDataset,
         "LeRobotDatasetMetadata": ds_mod.LeRobotDatasetMetadata,
-        "dataset_to_policy_features": utils_mod.dataset_to_policy_features,
+        "dataset_to_policy_features": dataset_to_policy_features,
         "PolicyConfig": policy_cfg_cls,
         "PolicyClass": policy_cls,
         "make_pre_post_processors": make_pre_post,
@@ -322,10 +340,12 @@ def _save_stage_checkpoint(
         prep_dir = ckpt_dir / "preprocessor"
         prep_dir.mkdir(parents=True, exist_ok=True)
         preprocessor.save_pretrained(prep_dir)
+        preprocessor.save_pretrained(model_dir)
     if postprocessor is not None and hasattr(postprocessor, "save_pretrained"):
         post_dir = ckpt_dir / "postprocessor"
         post_dir.mkdir(parents=True, exist_ok=True)
         postprocessor.save_pretrained(post_dir)
+        postprocessor.save_pretrained(model_dir)
 
     state_payload: dict[str, Any] = {
         "step": int(step),
@@ -472,10 +492,17 @@ def train_policy(
     postprocessor: Any | None = None
     make_pre_post = stack["make_pre_post_processors"]
     if make_pre_post is not None:
-        pp_kwargs = _filter_kwargs_for_callable(
-            make_pre_post,
-            {"policy_cfg": policy_cfg, "dataset_stats": getattr(ds_metadata, "stats", None)},
-        )
+        sig = inspect.signature(make_pre_post)
+        pp_candidates: dict[str, Any] = {
+            "dataset_stats": getattr(ds_metadata, "stats", None),
+        }
+        if "policy_cfg" in sig.parameters:
+            pp_candidates["policy_cfg"] = policy_cfg
+        elif "config" in sig.parameters:
+            pp_candidates["config"] = policy_cfg
+        else:
+            pp_candidates["policy_cfg"] = policy_cfg
+        pp_kwargs = _filter_kwargs_for_callable(make_pre_post, pp_candidates)
         preprocessor, postprocessor = make_pre_post(**pp_kwargs)
 
     num_meta_episodes = int(
@@ -580,6 +607,10 @@ def train_policy(
     final_model_dir = output_path / "pretrained_model"
     final_model_dir.mkdir(parents=True, exist_ok=True)
     policy.save_pretrained(final_model_dir)
+    if preprocessor is not None and hasattr(preprocessor, "save_pretrained"):
+        preprocessor.save_pretrained(final_model_dir)
+    if postprocessor is not None and hasattr(postprocessor, "save_pretrained"):
+        postprocessor.save_pretrained(final_model_dir)
 
     peak_vram_mb = 0.0
     if bool(torch_mod.cuda.is_available()) and hasattr(torch_mod.cuda, "max_memory_allocated"):

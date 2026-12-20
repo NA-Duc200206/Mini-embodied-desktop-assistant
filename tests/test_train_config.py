@@ -119,6 +119,49 @@ def test_missing_training_stack_raises_actionable_error(monkeypatch: pytest.Monk
         trainer_mod._load_training_stack("act")
 
 
+def test_load_training_stack_resolves_lerobot_070_feature_utils(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import types
+
+    def _sentinel_fn(features: dict[str, Any]) -> dict[str, Any]:
+        return dict(features)
+
+    def _sentinel_pp(**kwargs: Any) -> tuple[None, None]:
+        del kwargs
+        return (None, None)
+
+    fake_modules = {
+        "torch": types.SimpleNamespace(__version__="2.15.0"),
+        "lerobot": types.SimpleNamespace(__version__="0.7.0"),
+        "lerobot.datasets.lerobot_dataset": types.SimpleNamespace(
+            LeRobotDataset=object, LeRobotDatasetMetadata=object
+        ),
+        # Simulate lerobot 0.7.0 where datasets.utils no longer exposes dataset_to_policy_features
+        "lerobot.datasets.utils": types.SimpleNamespace(),
+        "lerobot.utils.feature_utils": types.SimpleNamespace(
+            dataset_to_policy_features=_sentinel_fn
+        ),
+        "lerobot.policies.act.configuration_act": types.SimpleNamespace(ACTConfig=object),
+        "lerobot.policies.act.modeling_act": types.SimpleNamespace(ACTPolicy=object),
+        "lerobot.policies.factory": types.SimpleNamespace(
+            make_pre_post_processors=_sentinel_pp
+        ),
+    }
+
+    def _fake_import(name: str, *args: Any, **kwargs: Any) -> Any:
+        del args, kwargs
+        if name in fake_modules:
+            return fake_modules[name]
+        raise ModuleNotFoundError(f"No module named '{name}'")
+
+    monkeypatch.setattr(importlib, "import_module", _fake_import)
+    stack = trainer_mod._load_training_stack("act")
+    assert stack["dataset_to_policy_features"] is _sentinel_fn
+    assert stack["make_pre_post_processors"] is _sentinel_pp
+    assert stack["lerobot_version"] == "0.7.0"
+
+
 def test_train_policy_cli_dry_run_and_overrides(capsys: pytest.CaptureFixture[str]) -> None:
     rc = train_cli.main(
         [
